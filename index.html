@@ -275,7 +275,7 @@
           <tr><td>TYPE</td><td>Windows 桌面软件</td></tr>
           <tr><td>STACK</td><td>Python · jieba · DeepSeek API · pywebview</td></tr>
           <tr><td>DATE</td><td>2026.12</td></tr>
-          <tr><td>STATUS</td><td>可行性验证（仿真数据）</td></tr>
+          <tr><td>STATUS</td><td>已用 101 份真实工单实跑</td></tr>
           <tr><td>BUILT</td><td>与 Claude 协作</td></tr>
         </table>
       </aside>
@@ -293,7 +293,15 @@
           <li class="glass"><b>回复权限</b>谁能对玩家说话写成一张表：模板、FAQ、只追问、AI、人工各管一块</li>
         </ul>
 
-        <h4 class="reveal">RESULTS · 512 条仿真工单</h4>
+        <h4 class="reveal">FIELD TEST · 101 份真实工单</h4>
+        <div class="stats reveal">
+          <div><b>44%</b><span>自动处理，不用人看</span></div>
+          <div><b>45</b><span>条直接分到对应的组</span></div>
+          <div><b>6.4s</b><span>整批跑完（含 AI 审核）</span></div>
+          <div><b>$0.007</b><span>AI 审核 33 条的花费</span></div>
+        </div>
+
+        <h4 class="reveal">BENCHMARK · 512 条仿真工单（带标准答案）</h4>
         <div class="stats reveal">
           <div><b>99.6%</b><span>规则层分类准确率</span></div>
           <div><b>7/7</b><span>极端言论全部识别</span></div>
@@ -307,7 +315,7 @@
           <figure><img src="assets/triage-digest.jpg" alt="建议周报和故障细分" loading="lazy"><figcaption class="tag">DIGEST</figcaption></figure>
           <figure><img src="assets/triage-queue.jpg" alt="人工复核队列" loading="lazy"><figcaption class="tag">QUEUE</figcaption></figure>
         </div>
-        <p class="note reveal">工单全部是程序生成的仿真数据，游戏《回声港》也是虚构的，用来验证这套流程能不能做出来。</p>
+        <p class="note reveal">真实工单涉及玩家信息，不公开内容，只放汇总数字；准确率只能在有标准答案的仿真集上算。截图用的是仿真数据，里面的游戏《回声港》是虚构的。</p>
       </div>
     </div>
     <div class="divider"></div>

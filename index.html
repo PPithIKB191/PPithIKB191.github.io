@@ -171,6 +171,8 @@
   .btn { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; background: var(--ink); color: var(--bg); padding: 12px 20px; font: 700 12px var(--display); letter-spacing: .22em; margin-top: 20px; transition: background .2s; }
   .btn::after { content: "→"; font-family: var(--body); }
   .btn:hover { background: #000; box-shadow: inset 0 -3px 0 var(--green); }
+  figure.wide { margin: 18px 0 0; max-width: 980px; position: relative; }
+  figure.wide figcaption { position: absolute; left: 0; bottom: 0; }
   .shot { width: 100%; max-width: min(100%, 980px); border: 1px solid var(--line); cursor: zoom-in; }
 
   .divider { height: 1px; background: var(--line-2); margin: 40px 0 0; position: relative; }
@@ -284,6 +286,7 @@
         <div class="en reveal">COMMUNITY TICKET TRIAGE DESK</div>
         <p class="reveal">游戏社区每天收到几百条工单：充值没到账、副本闪退、举报外挂，也有阴阳怪气和单纯的夸奖。这个工具把它们自动分类、标优先级、找出成批爆发的同一个问题，再分到对应的组；只有真需要人看的才留给人。</p>
         <p class="reveal">核心取舍是<b>不让 AI 乱说话</b>。AI 只负责审核规则拿不准的工单，只有纯情绪和夸奖才允许它回复；回复要过一道“机器人腔调”检查，出现“这条我记下了”之类就打回重写。涉及自伤、威胁的工单不经过 AI，直接送值班人工。</p>
+        <p class="reveal">真实工单满是输入法打出来的同音错字（“以经”“节果”“仇卡该率”），所以规则层前面加了一道<b>按拼音纠错</b>；“群里都在骂”这类一群人在骂同一件事的，先按事分堆，再让 AI 读一两条代表原话，判断骂的是什么、该交给哪个组。</p>
 
         <h4 class="reveal">HOW IT WORKS</h4>
         <ul class="points reveal">
@@ -291,6 +294,8 @@
           <li class="glass"><b>事件发现</b>按“类别 · 小类 · 地点/渠道”签名分组，一批人同时闪退会被合成一个事件</li>
           <li class="glass"><b>专项处理</b>故障出缺陷单（S1–S4），充值出支付工单，建议合并成议题出周报</li>
           <li class="glass"><b>回复权限</b>谁能对玩家说话写成一张表：模板、FAQ、只追问、AI、人工各管一块</li>
+          <li class="glass"><b>拼音纠错</b>“重值”→充值、“北盗”→被盗；四道保险防误改，“重置”“重庆”不会被动</li>
+          <li class="glass"><b>舆情苗头</b>群体不满按事分堆，AI 读代表原话定去向，整堆转给策划、内容或支付</li>
         </ul>
 
         <h4 class="reveal">FIELD TEST · 100 份真实工单</h4>
@@ -301,9 +306,18 @@
           <div><b>$0.007</b><span>AI 审核 32 条的花费</span></div>
         </div>
 
+        <h4 class="reveal">STRESS TEST · 1000 条错别字压力测试</h4>
+        <div class="stats reveal">
+          <div><b>2022</b><span>处同音错字被纠正</span></div>
+          <div><b>3 堆</b><span>舆情苗头，AI 定去向</span></div>
+          <div><b>12 人</b><span>批量盗号揪成 P0 事件</span></div>
+          <div><b>66s</b><span>全程开 AI · $0.12</span></div>
+        </div>
+        <figure class="wide reveal"><img class="shot" src="assets/triage-mob.jpg" alt="舆情苗头：三堆群体不满，AI 读完代表原话后写出骂的是什么、交给哪个组和处理建议" loading="lazy"><figcaption class="tag">MOB · 舆情苗头</figcaption></figure>
+
         <h4 class="reveal">BENCHMARK · 512 条仿真工单（带标准答案）</h4>
         <div class="stats reveal">
-          <div><b>99.6%</b><span>规则层分类准确率</span></div>
+          <div><b>99.8%</b><span>规则层分类准确率</span></div>
           <div><b>7/7</b><span>极端言论全部识别</span></div>
           <div><b>28/28</b><span>舆情风险，零误报</span></div>
           <div><b>$0.02</b><span>AI 跑一轮的花费</span></div>
@@ -311,11 +325,11 @@
 
         <h4 class="reveal">SCREENS</h4>
         <div class="gallery reveal">
-          <figure><img src="assets/triage-overview.jpg" alt="分诊台看板：流水线、处置统计和自动发现的事件" loading="lazy"><figcaption class="tag">OVERVIEW</figcaption></figure>
+          <figure><img src="assets/triage-stress.jpg" alt="分诊台看板：警报、流水线和 AI 命名的进行中事件" loading="lazy"><figcaption class="tag">OVERVIEW</figcaption></figure>
           <figure><img src="assets/triage-digest.jpg" alt="建议周报和故障细分" loading="lazy"><figcaption class="tag">DIGEST</figcaption></figure>
           <figure><img src="assets/triage-queue.jpg" alt="人工复核队列" loading="lazy"><figcaption class="tag">QUEUE</figcaption></figure>
         </div>
-        <p class="note reveal">真实工单涉及玩家信息，不公开内容，只放汇总数字；准确率只能在有标准答案的仿真集上算。截图用的是仿真数据，里面的游戏《回声港》是虚构的。</p>
+        <p class="note reveal">真实工单涉及玩家信息，不公开内容，只放汇总数字（那一轮用的是早期版本）。压力测试集是自己写的，故意撒满错别字；准确率只能在带标准答案的仿真集上算。截图都来自测试数据，游戏《回声港》是虚构的。</p>
       </div>
     </div>
     <div class="divider"></div>

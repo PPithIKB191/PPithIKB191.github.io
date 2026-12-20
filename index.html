@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PPith的个人终端</title>
 <meta name="description" content="个人作品档案：工具、游戏 mod 与小实验">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ppithikb191.github.io/">
+<meta property="og:site_name" content="PPith的个人终端">
+<meta property="og:title" content="PPith的个人终端">
+<meta property="og:description" content="个人作品档案：工单分诊、制度问答评测、评价归因三个工程工具，一个游戏 mod，一个视觉小实验；工具和实验可在线打开。">
+<meta property="og:image" content="https://ppithikb191.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PPith TERMINAL：TRGE、EVAL、RVIW、MODS、PXSR 五个档案">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23151515'/%3E%3Cpath d='M16 4.5 A11.5 11.5 0 1 1 7.9 7.9' fill='none' stroke='%23EDEAE3' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23EDEAE3'/%3E%3Ccircle cx='11.6' cy='5.4' r='2' fill='%23A8E61D'/%3E%3C/svg%3E">
 <style>
   /* ============================================================ 基础 */
@@ -181,6 +191,9 @@
   figure.wide figcaption { position: absolute; left: 0; bottom: 0; }
   .shot { width: 100%; max-width: min(100%, 980px); border: 1px solid var(--line); cursor: zoom-in; }
 
+  .body p.plain, .plain { display: flex; gap: 14px; align-items: baseline; max-width: 860px; margin: 2px 0 26px; padding: 11px 16px; background: var(--ink); color: var(--bg); font-size: 15px; line-height: 1.7; }
+  .plain::before { content: "VALUE"; flex: none; font: 700 10px var(--display); letter-spacing: .22em; color: var(--green); }
+  .mnav-btn, .mnav { display: none; }
   .subdiv { height: 0; border-top: 1px dashed var(--line-2); margin: 16px 0 64px; }
   .dossier[id] { scroll-margin-top: 110px; }
   .divider { height: 1px; background: var(--line-2); margin: 40px 0 0; position: relative; }
@@ -224,7 +237,15 @@
     .stats { grid-template-columns: 1fr 1fr; } .stats div:nth-child(3) { border-left: 0; padding-left: 0; }
     .gallery { grid-template-columns: 1fr; grid-auto-rows: 180px; } .gallery figure:first-child { grid-row: auto; }
     .depts { grid-template-columns: repeat(2, 1fr); }
-    .os-bl { display: none; }
+    .os-bl, .os-br { display: none; }
+    .mnav-btn { display: grid; place-items: center; position: fixed; z-index: 60; right: 14px; bottom: 14px; width: 44px; height: 44px; border: 0; background: var(--ink); color: var(--bg); font: 700 9px var(--display); letter-spacing: .16em; cursor: pointer; }
+    .mnav-btn::after { content: ""; position: absolute; right: 6px; top: 6px; width: 5px; height: 5px; background: var(--green); }
+    .mnav { position: fixed; z-index: 60; right: 14px; bottom: 66px; min-width: 200px; background: var(--ink); padding: 6px 0; }
+    .mnav.on { display: block; }
+    .mnav a { display: block; padding: 9px 16px; color: var(--bg); text-decoration: none; font: 12px var(--display); letter-spacing: .16em; }
+    .mnav a span { color: #8f8a80; margin-left: 8px; letter-spacing: .04em; font-family: var(--body); }
+    .mnav a.top { border-top: 1px solid #3a3833; margin-top: 4px; color: var(--green); }
+    body.dark-bot .mnav-btn { outline: 1px solid #f0ede6; }
     footer { flex-direction: column; align-items: flex-start; }
   }
 </style>
@@ -249,7 +270,7 @@
       <span class="tag g">PERSONAL INFORMATION LOADED</span>
       <h1><span data-name>PPith</span><span class="o">TERMINAL</span></h1>
       <div class="meta-row">
-        <div>FILES<b>05</b></div><div>DEPTS<b>03</b></div><div>STATUS<b style="color:var(--orange)">ACTIVE</b></div>
+        <div>WORKS<b>05</b></div><div>DEPTS<b>03</b></div><div>STATUS<b style="color:var(--orange)">ACTIVE</b></div>
       </div>
     </div>
     <div class="reveal">
@@ -292,6 +313,7 @@
       <div class="body">
         <h3 class="reveal">游戏工单分诊台</h3>
         <div class="en reveal">COMMUNITY TICKET TRIAGE DESK</div>
+        <p class="plain reveal">客服不用再一条条翻工单：100 份真实工单里 44% 自动处理掉，剩下的已经分好组、排好优先级，同一个故障的几十条投诉合成一件事。</p>
         <p class="reveal">游戏社区每天收到几百条工单：充值没到账、副本闪退、举报外挂，也有阴阳怪气和单纯的夸奖。这个工具把它们自动分类、标优先级、找出成批爆发的同一个问题，再分到对应的组；只有真需要人看的才留给人。</p>
         <p class="reveal">核心取舍是<b>不让 AI 乱说话</b>。AI 只负责审核规则拿不准的工单，只有纯情绪和夸奖才允许它回复；回复要过一道“机器人腔调”检查，出现“这条我记下了”之类就打回重写。涉及自伤、威胁的工单不经过 AI，直接送值班人工。</p>
         <p class="reveal">真实工单满是输入法打出来的同音错字（“以经”“节果”“仇卡该率”），所以规则层前面加了一道<b>按拼音纠错</b>；“群里都在骂”这类一群人在骂同一件事的，先按事分堆，再让 AI 读一两条代表原话，判断骂的是什么、该交给哪个组。</p>
@@ -337,7 +359,10 @@
           <figure><img src="assets/triage-digest.jpg" alt="建议周报和故障细分" loading="lazy"><figcaption class="tag">DIGEST</figcaption></figure>
           <figure><img src="assets/triage-queue.jpg" alt="人工复核队列" loading="lazy"><figcaption class="tag">QUEUE</figcaption></figure>
         </div>
-        <p class="note reveal">真实工单涉及玩家信息，不公开内容，只放汇总数字（那一轮用的是早期版本）。压力测试集是自己写的，故意撒满错别字；准确率只能在带标准答案的仿真集上算。截图都来自测试数据，游戏《回声港》是虚构的。</p>
+        <div class="reveal" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px">
+          <a class="btn" href="lab/triage/dashboard.html" target="_blank" rel="noopener">OPEN LAB · 看板快照</a>
+        </div>
+        <p class="note reveal">真实工单涉及玩家信息，不公开内容，只放汇总数字（那一轮用的是早期版本）。压力测试集是自己写的，故意撒满错别字；准确率只能在带标准答案的仿真集上算。截图都来自测试数据，游戏《回声港》是虚构的；在线看板快照是 512 条仿真工单跑出来的，玩家 ID 等均为生成数据。</p>
       </div>
     </div>
     <div class="subdiv"></div>
@@ -355,6 +380,7 @@
       <div class="body">
         <h3 class="reveal">制度问答 RAG 评测台</h3>
         <div class="en reveal">POLICY Q&amp;A · RAG + EVALUATION BENCH</div>
+        <p class="plain reveal">员工问制度，机器人带出处作答、不知道就说不知道；上线前先用 80 道题“考试”，每改一处都量得出好坏，最后自建题全对、零编造。</p>
         <p class="reveal">给一家虚构公司的员工手册、差旅制度、IT FAQ、产品客服知识库做问答助手：先从文档里检索相关段落，再让模型只根据这些段落回答，每句话都要标出处，点编号就能看到原文。文档故意弄得很乱：新旧两版制度数字互相冲突，夹着分公司规定、没生效的修订草案、提案没通过的会议纪要、另一款产品的 FAQ 和一份英文指南。</p>
         <p class="reveal">重点是<b>评测面板</b>：80 道带标准答案的题，其中有 17 道文档里根本没有答案，看系统会不会老实说“没找到”。从最朴素的做法开始，每一档只改一处，用另一个更强的模型当裁判自动判分，看清楚每个改动各带来多少提升。</p>
 
@@ -411,6 +437,7 @@
       <div class="body">
         <h3 class="reveal">多平台评价归因分析台</h3>
         <div class="en reveal">MULTI-PLATFORM REVIEW ROOT-CAUSE DESK</div>
+        <p class="plain reveal">几千条电商评论不用人工读：剔掉刷单和软文，找出哪个问题在变多、该交给谁，每周给品控、客服、营销各一份报告；全量跑一遍约 20 秒、$0.02。</p>
         <p class="reveal">把淘宝、京东、小红书、亚马逊导出的评论表一起丢进去：自动认平台、处理乱码和“3天前”这种相对日期，剔除刷好评团伙、恶意差评、软文和无意义评价，再把每条差评按分句拆成产品、物流、包装、预期差、售后、价格六大类 26 小类，聚成“固件 1.4 后左耳频繁断连”这样的具体问题，最后给品控、客服、营销各出一份周报。</p>
         <p class="reveal">“恶化”不是看数字大了就算：本周和上周比用两比例 z 检验，单周看不出时再看连续 4 周的趋势检验；跨版本对比门槛更严（99%），因为同时比几十项，门槛松了一定会冒出假变化。物流、售后这类和固件版本无关的原因，在版本对比里直接标灰。</p>
         <p class="reveal">AI 只做三件小事：规则拿不准的评价交给它判、给聚出来的问题起名、报告开头写一句话总结——这句话里的每个数字都要能在数据里找到，找不到就作废，改用模板。</p>
@@ -470,6 +497,7 @@
       <div class="body">
         <h3 class="reveal">圣宣 Solemn Lament</h3>
         <div class="en reveal">A TWIN-PISTOL SURVIVOR · FAN WORK</div>
+        <p class="plain reveal">给《雨中冒险 2》加一个能直接选来玩的新角色：黑白双枪、四个技能、联机可用，已发布。</p>
 
         <h4 class="reveal">SKILLS</h4>
         <table class="skills reveal">
@@ -509,6 +537,7 @@
       <div class="body">
         <h3 class="reveal">像素排序</h3>
         <div class="en reveal">PIXEL SORT</div>
+        <p class="plain reveal">在浏览器里几秒给图片做出流淌、撕裂的故障艺术效果，不用装软件，图片不上传。</p>
         <p class="reveal">把一张图里亮度落在某个区间的连续像素重新排序，拉出下垂的流痕、横向的撕裂或暗部的融化。方向、排序依据、亮度区间、流痕长度都能调，图片只在你自己的浏览器里处理，不会上传。</p>
         <img class="shot reveal" src="assets/pixelsort.png" alt="像素排序工具界面：左边是排序后的示例图，右边是参数面板" loading="lazy">
         <a class="btn reveal" href="lab/pixelsort.html" target="_blank" rel="noopener">OPEN LAB · 打开试试</a>
@@ -527,6 +556,13 @@
     </footer>
   </div>
 </main>
+
+<button class="mnav-btn" id="mnavBtn" aria-label="目录" aria-expanded="false" aria-controls="mnav">MENU</button>
+<nav class="mnav" id="mnav" aria-label="目录">
+  <a href="#file">FILE<span>档案</span></a><a href="#trge">TRGE<span>工单分诊</span></a><a href="#eval">EVAL<span>制度问答评测</span></a>
+  <a href="#rviw">RVIW<span>评价归因</span></a><a href="#mods">MODS<span>游戏 mod</span></a><a href="#pxsr">PXSR<span>像素排序</span></a>
+  <a href="#top" class="top" data-top>↑ TOP<span>回到顶部</span></a>
+</nav>
 
 <div class="lightbox" id="lightbox"><span>ESC · CLOSE</span><img alt=""></div>
 
@@ -664,6 +700,14 @@ document.querySelectorAll(".gallery img, img.shot").forEach(img => img.parentEle
   e.stopPropagation(); lb.querySelector("img").src = img.src; lb.querySelector("img").alt = img.alt; lb.classList.add("on");
 });
 lb.onclick = () => lb.classList.remove("on");
+
+/* ---------- 手机端目录 */
+const mBtn = document.getElementById("mnavBtn"), mNav = document.getElementById("mnav");
+const mSet = on => { mNav.classList.toggle("on", on); mBtn.setAttribute("aria-expanded", on); mBtn.textContent = on ? "CLOSE" : "MENU"; };
+mBtn.onclick = e => { e.stopPropagation(); mSet(!mNav.classList.contains("on")); };
+mNav.onclick = e => { const a = e.target.closest("a"); if (!a) return; if (a.dataset.top !== undefined) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); } mSet(false); };
+document.addEventListener("click", e => { if (!mNav.contains(e.target)) mSet(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") mSet(false); });
 addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
 
 /* ---------- 进场动画 */

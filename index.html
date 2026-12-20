@@ -111,7 +111,7 @@
   table.info td:first-child { width: 96px; font: 10px/2.2 var(--display); letter-spacing: .2em; color: var(--ink-3); }
 
   /* 科室缩写字标：深色肌理方块 */
-  .depts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+  .depts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px; }
   .dept { aspect-ratio: 1; background: var(--dark-2); color: #f0ede6; position: relative; overflow: hidden; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; padding: 10px; transition: transform .25s; }
   .dept::before { content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: screen; background:
       repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 2px, transparent 2px 7px),
@@ -234,7 +234,7 @@
 <div class="os os-tl"><svg class="mark" id="mark" viewBox="0 0 32 32" role="img" aria-label="PPith 标志"><rect class="bg" width="32" height="32"/><circle class="arc" cx="16" cy="16" r="11.5" pathLength="360" transform="rotate(-90 16 16)"/><circle class="core" cx="16" cy="16" r="3"/><circle class="end" cx="11.6" cy="5.4" r="2"/></svg><div class="lock"><b><span data-en>PPITH</span> TERMINAL</b><small>PERSONAL INFORMATION / ARCHIVE <i>OS</i></small></div></div>
 <nav class="os os-tr">
   <a href="#file" data-nav="file">FILE</a><a href="#trge" data-nav="trge">TRGE</a><a href="#mods" data-nav="mods">MODS</a>
-  <a href="#pxsr" data-nav="pxsr">PXSR</a><a href="#lclz" data-nav="lclz">LCLZ</a>
+  <a href="#pxsr" data-nav="pxsr">PXSR</a><a href="#lclz" data-nav="lclz">LCLZ</a><a href="#eval" data-nav="eval">EVAL</a>
 </nav>
 <div class="os os-bl"><b id="sectCode">SECT.00</b><span id="sectName">PERSONNEL FILE</span></div>
 <div class="os os-br">POWERED BY <span data-en>PPITH</span></div>
@@ -247,7 +247,7 @@
       <span class="tag g">PERSONAL INFORMATION LOADED</span>
       <h1><span data-name>PPith</span><span class="o">TERMINAL</span></h1>
       <div class="meta-row">
-        <div>FILES<b>04</b></div><div>DEPTS<b>03</b></div><div>STATUS<b style="color:var(--orange)">ACTIVE</b></div>
+        <div>FILES<b>05</b></div><div>DEPTS<b>03</b></div><div>STATUS<b style="color:var(--orange)">ACTIVE</b></div>
       </div>
     </div>
     <div class="reveal">
@@ -266,6 +266,7 @@
           <a class="dept" href="#mods"><i></i><small>MOD</small><b>MODS</b></a>
           <a class="dept" href="#pxsr"><i></i><small>LAB</small><b>PXSR</b></a>
           <a class="dept" href="#lclz"><i></i><small>TOOL</small><b>LCLZ</b></a>
+          <a class="dept" href="#eval"><i></i><small>TOOL</small><b>EVAL</b></a>
         </div>
         <div class="loaded">ARCHIVE OS READY</div>
       </div>
@@ -427,6 +428,67 @@
           <li class="glass"><b>先检查再动手</b>应用开着的时候拒绝打补丁，避免改到一半的文件</li>
           <li class="glass"><b>两种词条</b>exact 管整句，patterns 管“3 days ago”这种带变量的句子</li>
         </ul>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
+  <!-- ======================= 05 EVAL 制度问答评测台 ======================= -->
+  <section id="eval" data-code="SECT.05" data-name="EVAL / POLICY RAG">
+    <div class="sect-h"><span class="no">05</span><h2>EVAL</h2><span class="cn">工具 · 工程</span><span class="r">FILE-006</span></div>
+    <div class="dossier">
+      <aside class="side reveal">
+        <div class="code-block"><i></i><span>TOOL / PY</span><b>EVAL</b></div>
+        <table class="info">
+          <tr><td>TYPE</td><td>本地网页工具 · 附静态演示</td></tr>
+          <tr><td>STACK</td><td>Python 标准库 · BM25 检索 · DeepSeek API</td></tr>
+          <tr><td>DATE</td><td>2026.12</td></tr>
+          <tr><td>STATUS</td><td>80 题实跑 · 盲测流程已搭好，待他人出题</td></tr>
+          <tr><td>BUILT</td><td>与 Claude 协作</td></tr>
+        </table>
+      </aside>
+      <div class="body">
+        <h3 class="reveal">制度问答 RAG 评测台</h3>
+        <div class="en reveal">POLICY Q&amp;A · RAG + EVALUATION BENCH</div>
+        <p class="reveal">给一家虚构公司的员工手册、差旅制度、IT FAQ、产品客服知识库做问答助手：先从文档里检索相关段落，再让模型只根据这些段落回答，每句话都要标出处，点编号就能看到原文。文档故意弄得很乱：新旧两版制度数字互相冲突，夹着分公司规定、没生效的修订草案、提案没通过的会议纪要、另一款产品的 FAQ 和一份英文指南。</p>
+        <p class="reveal">重点是<b>评测面板</b>：80 道带标准答案的题，其中有 17 道文档里根本没有答案，看系统会不会老实说“没找到”。从最朴素的做法开始，每一档只改一处，用另一个更强的模型当裁判自动判分，看清楚每个改动各带来多少提升。</p>
+
+        <h4 class="reveal">FIVE CONFIGS · 每档只改一处</h4>
+        <ul class="points reveal">
+          <li class="glass"><b>C0 基线</b>网页导航、页脚原样提取，每 200 字硬切，朴素 Prompt</li>
+          <li class="glass"><b>C1 结构化分块</b>清掉噪声，按标题和句子切，每块带上“文档名 › 章节”路径，表格逐行展开</li>
+          <li class="glass"><b>C2 严格 Prompt</b>只准依据资料、逐句引用、找不到就固定话术拒答，注意职级/城市等适用条件</li>
+          <li class="glass"><b>C3 版本治理</b>识别“《X》同时废止”，旧版检索降权，并在资料里标【已废止】</li>
+          <li class="glass"><b>C4 查询改写</b>先把口语问题改写成制度用语和英文，多路检索后合并，解决“U盘 / USB 存储设备”这类词对不上</li>
+          <li class="glass"><b>盲测流程</b>出题页只给资料不给回答；收题前冻结系统，跑分时核对代码和语料指纹</li>
+        </ul>
+
+        <h4 class="reveal">BENCHMARK · 80 题（C0 基线 → C4）</h4>
+        <div class="stats reveal">
+          <div><b>87→100%</b><span>准确率（完全答对）</span></div>
+          <div><b>77→100%</b><span>无答案题正确拒答</span></div>
+          <div><b>18→0%</b><span>回答引用了已废止文档</span></div>
+          <div><b>6→0%</b><span>编造或硬推结论</span></div>
+        </div>
+        <h4 class="reveal">HARD SET · 30 道干扰题</h4>
+        <div class="stats reveal">
+          <div><b>60%</b><span>基线在干扰文档下的拒答率</span></div>
+          <div><b>40%</b><span>只改分块后反而更低</span></div>
+          <div><b>2 处</b><span>评测抓到的自身问题：泄题、标错</span></div>
+          <div><b>$0.23</b><span>跑一轮：400 次作答＋400 次裁判</span></div>
+        </div>
+
+        <h4 class="reveal">SCREENS</h4>
+        <div class="gallery reveal">
+          <figure><img src="assets/rag-hard.png" alt="评测面板：加难集上五档配置的准确率、拒答率、引用废止文档率、幻觉率对比" loading="lazy"><figcaption class="tag">EVAL · HARD SET</figcaption></figure>
+          <figure><img src="assets/rag-qa.png" alt="问答页：用中文问签证费，C4 改写出英文查询，引用编号指向英文指南原文" loading="lazy"><figcaption class="tag">Q&amp;A · CITATION</figcaption></figure>
+          <figure><img src="assets/rag-eval.png" alt="评测面板：全部 80 题的五档对比" loading="lazy"><figcaption class="tag">EVAL · ALL</figcaption></figure>
+        </div>
+        <div class="reveal" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px">
+          <a class="btn" href="lab/rag/eval.html" target="_blank" rel="noopener">OPEN LAB · 评测面板</a>
+          <a class="btn" href="lab/rag/index.html" target="_blank" rel="noopener">OPEN LAB · 问答回放</a>
+        </div>
+        <p class="note reveal">公司“澄川科技”和全部文档都是虚构的。80 道题、语料和改进方案出自同一人，C4 满分可能偏乐观，真实水平要看他人出题的盲测（还没做）。在线演示是静态版：问答页只能回放这 80 题在五档下的真实回答，自由提问需要本地运行并配置模型。</p>
       </div>
     </div>
   </section>

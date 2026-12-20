@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>澄川 · 评测面板</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>.keybar,#run,a[href="/blind"],#suiteseg{display:none!important}.qa.withkey{height:calc(100vh - 52px)}
+.static-note{font-size:12px;color:var(--ink-3);border:1px dashed var(--line);padding:6px 10px;margin:-8px 0 14px}
+.pick{width:100%;border:1px solid var(--line);padding:6px 8px;margin:-12px 0 18px;font-size:13px;background:#fff}</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark"></span><b>澄川 · 制度问答</b><small>EVAL</small></div>
+  <nav class="nav"><a href="index.html">问答助手</a><a href="eval.html" class="on">评测面板</a><a href="/blind">盲测出题</a></nav>
+  <div class="right"><span class="dot" id="kdot"></span><span id="kstat">检查中</span></div>
+</header>
+<div class="keybar" id="keybar">
+  <span>没检测到 <b>DEEPSEEK_API_KEY</b>，跑评测需要它。临时填一个（只存在本机服务内存里）：</span>
+  <input id="keyin" type="password" placeholder="sk-..." autocomplete="off"><button class="btn primary" id="keybtn">使用</button>
+</div>
+<div class="ev">
+  <div class="evhead">
+    <div><div class="label" id="hlabel">自动跑分</div><h1>RAG 准确率评测</h1></div>
+    <div class="info" id="info"></div>
+    <div class="act"><span class="info num" id="ptxt"></span><button class="btn primary" id="run">重新跑分</button></div>
+  </div>
+  <div class="prog"><i id="pbar"></i></div>
+  <div id="body"></div>
+</div>
+<div class="detail" id="detail"><button class="btn x" id="dx">关闭</button><div id="dbody"></div></div>
+<div class="tip" id="tip"></div>
+<script>
+// 静态演示版：把 /api/... 请求换成读本地 JSON；问答只能回放测试集里的题
+(function(){
+  const _f = window.fetch.bind(window);
+  const J = o => Promise.resolve(new Response(JSON.stringify(o), {headers:{"Content-Type":"application/json"}}));
+  let ANS = null;
+  const ans = () => ANS || (ANS = _f("data/answers.json").then(r => r.json()));
+  window.STATIC = true;
+  window.fetch = async (u, o) => {
+    const url = new URL(u, location.href);
+    if (!url.pathname.includes("/api/")) return _f(u, o);
+    const p = url.pathname.slice(url.pathname.indexOf("/api/"));
+    if (p === "/api/status") return _f("data/status.json");
+    if (p === "/api/eval/latest") return url.searchParams.get("suite") === "blind" ? J({empty: true}) : _f("data/eval.json");
+    if (p === "/api/eval/status") return J({running: false});
+    if (p === "/api/doc") return _f("data/docs/" + url.searchParams.get("id") + ".json");
+    if (p === "/api/ask") {
+      const b = JSON.parse(o.body), a = await ans();
+      const hit = a[b.q.trim() + "\u0001" + b.config];
+      return hit ? J(hit) : J({error: "静态演示版只能回放测试集里的题（点上面的示例或从下拉里选）。自由提问需要在本地跑，并配置模型 key。"});
+    }
+    return J({error: "静态演示版不支持这个操作"});
+  };
+})();
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TYPE={fact:"事实题",tricky:"刁钻题",answerable:"有答案题",unanswerable:"无答案题"};
+let SUITE=new URLSearchParams(location.search).get("suite")==="blind"?"blind":"main";
+let R=null, SET=new URLSearchParams(location.search).get("set")||"all", FT="all", ONLYDIFF=false, SEL=null;
+
+// 状态：按“对这道题来说好不好”上色，并且带符号和文字，不单靠颜色
+function status(q,r){
+  if(q.type==="unanswerable") return r.verdict==="refused"?{k:"good",g:"⊘",t:"正确拒答"}:{k:"bad",g:"!",t:"编造"};
+  return {correct:{k:"good",g:"✓",t:"正确"},partial:{k:"warn",g:"◐",t:"部分"},wrong:{k:"bad",g:"✗",t:"错误"},refused:{k:"mute",g:"⊘",t:"误拒"}}[r.verdict];
+}
+
+async function init(){
+  const st=await (await fetch("/api/status")).json();
+  setKey(st.has_key,st.model);
+  R=await (await fetch("/api/eval/latest?suite="+SUITE)).json();
+  draw();
+  const s=await (await fetch("/api/eval/status")).json(); if(s.running) poll();
+}
+function setKey(ok,model){
+  $("#kdot").className="dot "+(ok?"ok":"no"); $("#kstat").textContent=ok?`DeepSeek · ${model}`:"未配置模型 key";
+  $("#keybar").classList.toggle("show",!ok); $("#run").disabled=!ok;
+}
+$("#keybtn").onclick=async()=>{const k=$("#keyin").value.trim(); if(!k)return;
+  const r=await (await fetch("/api/key",{method:"POST",body:JSON.stringify({key:k})})).json(); $("#keyin").value=""; setKey(r.ok,"");};
+$("#run").onclick=async()=>{
+  const r=await (await fetch("/api/eval/run",{method:"POST",body:JSON.stringify({suite:SUITE})})).json();
+  if(r.error){alert(r.error);return;} poll();
+};
+async function poll(){
+  $("#run").disabled=true;
+  const s=await (await fetch("/api/eval/status")).json();
+  const p=s.total?s.done/s.total:0; $("#pbar").style.width=(p*100)+"%"; $("#ptxt").textContent=s.total?`${s.done}/${s.total}`:"准备中";
+  if(s.running){setTimeout(poll,800);return;}
+  $("#run").disabled=false; $("#pbar").style.width="0"; $("#ptxt").textContent=s.error?("出错："+s.error):"";
+  R=await (await fetch("/api/eval/latest?suite="+SUITE)).json(); draw();
+}
+
+function suiteBar(){
+  return `<div class="filters" style="margin:16px 0 0"><span class="label">测试集</span><div class="seg" id="suiteseg">
+    <button data-s="main" class="${SUITE==="main"?"on":""}">自建测试集</button><button data-s="blind" class="${SUITE==="blind"?"on":""}">盲测集</button></div>
+    <span class="typ">${SUITE==="blind"?"盲测集由没参与开发的人出题，系统在收题前冻结；看过结果后再改系统，这批题就只能当回归测试。":"自建测试集：语料、题目、改进方案出自同一人，可能偏乐观。"}</span></div>`;
+}
+function bindSuite(){
+  $("#suiteseg").onclick=async e=>{const b=e.target.closest("button"); if(!b||b.dataset.s===SUITE)return; SUITE=b.dataset.s;
+    history.replaceState(null,"",SUITE==="blind"?"?suite=blind":location.pathname); SET="all"; FT="all";
+    R=await (await fetch("/api/eval/latest?suite="+SUITE)).json(); draw();};
+}
+function draw(){
+  if(!R||R.empty){
+    $("#info").textContent="";
+    if(SUITE==="blind"){ $("#body").innerHTML=suiteBar()+`<div class="notice">盲测集还没有结果。<br>1. 先去 <a href="/blind">盲测出题</a> 页冻结系统，然后请别人出题（或用 <code>python -m rag.blind pack</code> 打出题包发出去，收回后 <code>python -m rag.blind import 题.csv</code>）；<br>2. 题收齐后点右上角「重新跑分」，或运行 <code>python -m rag.evaluate --suite blind</code>。</div>`; bindSuite(); return; }
+    $("#body").innerHTML=suiteBar()+`<div class="notice">还没有评测结果。配置好 DeepSeek key 后点右上角「重新跑分」，或在命令行运行 <code>python -m rag.evaluate</code>。<br>80 题 × 5 套配置，每题一次作答 + 一次裁判，首轮约 3–6 分钟，之后命中缓存秒出。</div>`;
+    bindSuite(); return;
+  }
+  const SETS=R.summary_by_set||{all:R.summary}; if(!SETS[SET]) SET="all";
+  const S=SETS[SET], C=R.configs, qmap=Object.fromEntries(R.questions.map(q=>[q.id,q]));
+  const QS=R.questions.filter(q=>SET==="all"||(q.set||"base")===SET);
+  $("#hlabel").textContent=`${R.questions.length} 题 × ${C.length} 套配置 · 自动跑分`;
+  const base=S[0], best=S[S.length-1];
+  const cost=S.reduce((a,s)=>a+s.cost_usd,0);
+  $("#info").innerHTML=`跑于 ${esc(R.run_at)} · 模型 ${esc(R.model)} · 裁判 ${esc(R.judge_model||R.model)} · 本轮费用约 <span class="num">$${cost.toFixed(3)}</span>`;
+  const nA=QS.filter(q=>q.type!=="unanswerable").length, nU=QS.length-nA;
+  const SETNAME={all:"全部",base:"基础集",hard:"加难集"};
+  const setbar=`<div class="filters" style="margin:16px 0 0"><span class="label">题集</span><div class="seg" id="setseg">${Object.keys(SETS).map(k=>`<button data-s="${k}" class="${SET===k?'on':''}">${SETNAME[k]} · ${k==="all"?R.questions.length:R.questions.filter(q=>(q.set||"base")===k).length} 题</button>`).join("")}</div>
+    <span class="typ">基础集：常规问法 + 新旧版本冲突；加难集：分公司/草案/会议纪要/局部修订通知/无废止声明的旧版/另一款产品等干扰文档，外加跨语言、计算、口语化问法</span></div>`;
+  const hero=(lab,key,sub,lowBetter)=>`<div class="cell"><div class="label">${lab}</div>
+    <div class="big"><span class="from">${fmt(base[key])}</span><span class="arr">→</span><span class="to">${fmt(best[key])}</span></div>
+    <div class="sub">${C[0].id} ${esc(C[0].name)} → ${C[C.length-1].id} ${esc(C[C.length-1].name)} · ${sub}</div></div>`;
+  const TK=Object.keys(TYPE).filter(k=>S[0].by_type[k]);
+  const fp=R.fingerprint||{}, fz=R.freeze;
+  const fpbar=SUITE==="blind"?`<div class="notice" style="margin-top:14px;${fz&&!fz.match?'border-color:var(--bad);background:#fdf0f0':''}">
+    ${fz?(fz.match?`系统冻结于 ${esc(fz.at)}，跑分时代码与语料和冻结时<b>一致</b>。`:`<b style="color:var(--bad)">跑分时的代码或语料和冻结时不一致</b>（冻结于 ${esc(fz.at)}），这次结果不能算严格盲测。`):`<b style="color:var(--bad)">跑分前没有冻结系统</b>，这次结果不能算严格盲测。`}
+    指纹：代码 <span class="num">${fp.code||"—"}</span> · 语料 <span class="num">${fp.corpus||"—"}</span> · 题目 <span class="num">${fp.questions||"—"}</span> · 出题人 ${esc([...new Set(R.questions.map(q=>q.author).filter(Boolean))].join("、")||"未署名")}</div>`:"";
+  let h=suiteBar()+fpbar+(SUITE==="main"?setbar:"")+`<div class="hero">
+    ${hero("准确率","accuracy",`${nA} 道有答案的题，完全答对才算`)}
+    ${hero("拒答率","refusal_rate",`${nU} 道文档里没有答案的题，老实说“没有”`)}
+    ${hero("引用废止文档率","stale_citation","作答时把已废止的旧版文档当依据引用")}
+    ${hero("幻觉率","hallucination","把资料里没有的内容当规定说出来，或硬推结论",true)}
+  </div>`;
+  h+=`<div class="sect"><h3>${C.length} 套配置</h3><p class="note">每一档只在上一档基础上改一处，方便看清是哪个改动带来的提升。</p><div class="cfgs">${C.map(c=>`<div><b>${c.id}</b>${esc(c.name)}<span>${esc(c.desc)}</span></div>`).join("")}</div></div>`;
+  const M=[["accuracy","准确率","越高越好 · 可回答题中完全答对的比例"],["refusal_rate","拒答率","越高越好 · 无答案题中正确拒答的比例"],["citation_acc","依据命中率","越高越好 · 引用里至少一处来自正确文档"],
+           ["retrieval_recall","检索命中率","越高越好 · Top-k 里有含关键证据的正确段落"],["false_refusal","误拒率","越低越好 · 明明有答案却说没有"],["stale_citation","引用废止文档率","越低越好 · 作答时引用了已废止文档"],["hallucination","幻觉率","越低越好 · 编造内容或对无答案题硬下结论"]];
+  h+=`<div class="sect"><h3>逐项对比</h3><p class="note">深蓝为改进配置，浅色为基线。把鼠标放到条上看具体题数。</p><div class="multi">`+M.map(([k,t,hint])=>
+    `<div class="mchart"><h4>${t}</h4><div class="hint">${hint}</div>`+S.map((s,i)=>
+      `<div class="bar ${i===0?'base':''}" data-tip="${esc(tipFor(s,k,C[i]))}"><span class="nm">${s.config} ${esc(C[i].name)}</span><span class="trk"><i style="width:${(s[k]??0)}%"></i></span><span class="v">${fmt(s[k])}</span></div>`).join("")+`</div>`).join("")+`</div></div>`;
+  h+=`<div class="sect"><h3>按题型拆开</h3><p class="note">事实题/刁钻题看“完全正确”，无答案题看“正确拒答”。刁钻题包括新旧版本冲突、带条件的规定、表格数字、一题多要点。</p>
+    <table class="grid"><thead><tr><th>配置</th>${TK.map(k=>`<th class="num">${TYPE[k]}</th>`).join("")}<th class="num">正确/部分/错误/拒答</th><th class="num">宽松准确率<br>（部分算半对）</th><th class="num">平均耗时</th><th class="num">费用</th></tr></thead><tbody>`+
+    S.map((s,i)=>`<tr><td><b class="num" style="color:var(--klein)">${s.config}</b> ${esc(C[i].name)}</td>${TK.map(t=>`<td class="n">${s.by_type[t].good}/${s.by_type[t].n} · ${fmt(s.by_type[t].rate)}</td>`).join("")}
+      <td class="n">${s.counts.correct} / ${s.counts.partial} / ${s.counts.wrong} / ${s.counts.refused}</td><td class="n">${fmt(s.accuracy_lenient)}</td><td class="n">${s.avg_latency}s</td><td class="n">$${s.cost_usd.toFixed(4)}</td></tr>`).join("")+`</tbody></table></div>`;
+  h+=`<div class="sect"><h3>逐题结果</h3><p class="note">点任意一行，在右侧看每套配置的原始回答、引用和裁判理由。</p>
+    <div class="filters"><div class="seg" id="ft">${[["all","全部"],...TK.map(k=>[k,TYPE[k]])].map(([k,v])=>`<button data-t="${k}" class="${FT===k?'on':''}">${v}</button>`).join("")}</div>
+    <label><input type="checkbox" id="od" ${ONLYDIFF?"checked":""}>只看各配置结果不一致的题</label>
+    <span class="typ" id="mxn"></span>
+    <span class="typ" style="margin-left:auto">✓ 正确　◐ 部分　✗ 错误　⊘ 误拒（有答案题）/ 正确拒答（无答案题）　! 编造</span></div>
+    <table class="grid mx"><thead><tr><th>#</th><th>问题</th><th>题型</th>${C.map(c=>`<th>${c.id} ${esc(c.name)}</th>`).join("")}</tr></thead><tbody id="mx"></tbody></table></div>`;
+  $("#body").innerHTML=h;
+  drawMatrix(qmap);
+  bindSuite();
+  if($("#setseg")) $("#setseg").onclick=e=>{const b=e.target.closest("button"); if(b){SET=b.dataset.s; draw();}};
+  $("#ft").onclick=e=>{const b=e.target.closest("button"); if(b){FT=b.dataset.t; document.querySelectorAll("#ft button").forEach(x=>x.classList.toggle("on",x===b)); drawMatrix(qmap);}};
+  $("#od").onchange=e=>{ONLYDIFF=e.target.checked; drawMatrix(qmap);};
+  const tip=$("#tip");
+  document.querySelectorAll(".bar").forEach(b=>{
+    b.onmousemove=e=>{tip.style.display="block"; tip.textContent=b.dataset.tip; tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY+12)+"px";};
+    b.onmouseleave=()=>tip.style.display="none";
+  });
+}
+function fmt(v){return v==null?"—":(Math.round(v*10)/10)+"%";}
+function tipFor(s,k,c){
+  const bt=s.by_type, cnt=s.counts, z={n:0,good:0};
+  const A=Object.entries(bt).filter(([t])=>t!=="unanswerable").reduce((a,[,v])=>({n:a.n+v.n,good:a.good+v.good}),{n:0,good:0});
+  const U=bt.unanswerable||z;
+  const m={accuracy:`${c.id}：可回答题 ${A.n} 道，完全正确 ${A.good} 道（部分正确 ${cnt.partial} 道不计入）`,
+    refusal_rate:`${c.id}：无答案题 ${U.n} 道，正确拒答 ${U.good} 道`,
+    citation_acc:`${c.id}：作答的可回答题中，引用至少一处来自正确文档的比例`,
+    stale_citation:`${c.id}：作答的可回答题中，引用了已废止文档的比例`,
+    retrieval_recall:`${c.id}：检索 Top-k 中含关键证据段落的可回答题比例`,
+    false_refusal:`${c.id}：有答案却回答“找不到”的比例`, hallucination:`${c.id}：所选题集中编造内容、或对无答案题硬下结论的比例`};
+  return m[k]+` = ${fmt(s[k])}`;
+}
+function drawMatrix(qmap){
+  const C=R.configs, by={};
+  R.rows.forEach(r=>{(by[r.qid]=by[r.qid]||{})[r.config]=r;});
+  let qs=R.questions.filter(q=>(SET==="all"||(q.set||"base")===SET)&&(FT==="all"||q.type===FT));
+  if(ONLYDIFF) qs=qs.filter(q=>new Set(C.map(c=>status(q,by[q.id][c.id]).t)).size>1);
+  $("#mxn").textContent=`${qs.length} 题`;
+  $("#mx").innerHTML=qs.map(q=>`<tr class="row ${SEL===q.id?'sel':''}" data-q="${q.id}"><td class="num">${q.id}</td><td>${esc(q.q)}${q.tags.length?` <span class="typ">${q.tags.map(esc).join(" · ")}</span>`:""}</td><td class="typ">${TYPE[q.type]}</td>`+
+    C.map(c=>{const r=by[q.id][c.id]; const s=status(q,r); return `<td><span class="st ${s.k}"><i>${s.g}</i>${s.t}</span></td>`;}).join("")+`</tr>`).join("");
+  document.querySelectorAll("#mx tr").forEach(tr=>tr.onclick=()=>openDetail(tr.dataset.q,qmap,by));
+}
+function openDetail(qid,qmap,by){
+  SEL=qid; document.querySelectorAll("#mx tr").forEach(tr=>tr.classList.toggle("sel",tr.dataset.q===qid));
+  const q=qmap[qid];
+  let h=`<div class="label">${q.id} · ${TYPE[q.type]}${q.tags.length?" · "+q.tags.map(esc).join(" · "):""}</div><h2>${esc(q.q)}</h2>
+    <div class="ref"><b>标准答案：</b>${esc(q.ref)}${q.points.length?`<br><b>必须要点：</b>${q.points.map(esc).join("；")}`:""}${q.sources.length?`<br><b>来源：</b>${q.sources.map(esc).join("、")}`:""}</div>`;
+  h+=R.configs.map(c=>{const r=by[qid][c.id], s=status(q,r);
+    const cites=r.citations.map(x=>`<div>[${x.n}] ${esc(x.filename)}${x.superseded?' <span class="tag stale">已废止</span>':''}${q.sources.length&&!q.sources.includes(x.filename)?' <span class="tag stale">非标准来源</span>':''}\n${esc(x.text)}</div>`).join("");
+    const rets=r.retrieved.map(x=>`<div>[${x.n}] <span class="num">${x.score}</span> ${esc(x.filename)}${x.superseded?' <span class="tag stale">已废止</span>':''}\n${esc(x.text)}</div>`).join("");
+    return `<div class="dcfg"><div class="hd"><b>${c.id}</b>${esc(c.name)}<span class="st ${s.k}"><i>${s.g}</i>${s.t}</span>${r.fabricated?'<span class="tag stale">含编造</span>':''}
+      ${r.retrieval_hit===false?'<span class="tag stale">检索未命中</span>':''}</div>
+      ${r.rewrites&&r.rewrites.length?`<div class="rw">改写查询：${r.rewrites.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}<div class="a">${esc(r.answer)}</div><div class="why">裁判：${esc(r.reason)}</div>
+      <details><summary>引用 ${r.citations.length} 处${r.invalid_citations.length?`（另有 ${r.invalid_citations.length} 处编号无效）`:""}</summary>${cites||"<div>无</div>"}</details>
+      <details><summary>检索到的 ${r.retrieved.length} 段</summary>${rets}</details></div>`;}).join("");
+  $("#dbody").innerHTML=h; $("#detail").classList.add("open"); $("#detail").scrollTop=0;
+}
+$("#dx").onclick=()=>{$("#detail").classList.remove("open"); SEL=null; document.querySelectorAll("#mx tr").forEach(tr=>tr.classList.remove("sel"));};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#dx").click();});
+init();
+</script>
+</body></html>

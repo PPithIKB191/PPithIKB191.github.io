@@ -396,6 +396,60 @@
         <p class="note reveal">公司“澄川科技”和全部文档都是虚构的。80 道题、语料和改进方案出自同一人，C4 满分可能偏乐观，真实水平要看他人出题的盲测（还没做）。在线演示是静态版：问答页只能回放这 80 题在五档下的真实回答，自由提问需要本地运行并配置模型。</p>
       </div>
     </div>
+    <div class="subdiv"></div>
+    <div class="dossier" id="rviw" data-code="SECT.01" data-name="TOOL / REVIEW INSIGHT">
+      <aside class="side reveal">
+        <div class="code-block"><i></i><span>TOOL / PY</span><b>RVIW</b></div>
+        <table class="info">
+          <tr><td>TYPE</td><td>Windows 桌面软件 · 附静态演示</td></tr>
+          <tr><td>STACK</td><td>Python · 正则规则 · 统计检验 · DeepSeek API · pywebview</td></tr>
+          <tr><td>DATE</td><td>2026.12</td></tr>
+          <tr><td>STATUS</td><td>仿真数据跑通 · 两批手写留出集实测 · 还没接真实评论</td></tr>
+          <tr><td>BUILT</td><td>与 Claude 协作</td></tr>
+        </table>
+      </aside>
+      <div class="body">
+        <h3 class="reveal">多平台评价归因分析台</h3>
+        <div class="en reveal">MULTI-PLATFORM REVIEW ROOT-CAUSE DESK</div>
+        <p class="reveal">把淘宝、京东、小红书、亚马逊导出的评论表一起丢进去：自动认平台、处理乱码和“3天前”这种相对日期，剔除刷好评团伙、恶意差评、软文和无意义评价，再把每条差评按分句拆成产品、物流、包装、预期差、售后、价格六大类 26 小类，聚成“固件 1.4 后左耳频繁断连”这样的具体问题，最后给品控、客服、营销各出一份周报。</p>
+        <p class="reveal">“恶化”不是看数字大了就算：本周和上周比用两比例 z 检验，单周看不出时再看连续 4 周的趋势检验；跨版本对比门槛更严（99%），因为同时比几十项，门槛松了一定会冒出假变化。物流、售后这类和固件版本无关的原因，在版本对比里直接标灰。</p>
+        <p class="reveal">AI 只做三件小事：规则拿不准的评价交给它判、给聚出来的问题起名、报告开头写一句话总结——这句话里的每个数字都要能在数据里找到，找不到就作废，改用模板。</p>
+
+        <h4 class="reveal">HOW IT WORKS</h4>
+        <ul class="points reveal">
+          <li class="glass"><b>清洗</b>近重复文本按 3 天窗口聚团、看是否同一模板、多数未验证购买；竞品拉踩单独标出，可向平台申诉</li>
+          <li class="glass"><b>分句归因</b>“耳机很好，就是快递太慢”给五星，但里面有一条物流吐槽；“和宣传的不一样”归到预期差，交给营销</li>
+          <li class="glass"><b>集中度</b>某个问题 99% 集中在一个版本或一个渠道时直接点名，并给出排查方向</li>
+          <li class="glass"><b>三份报告</b>品控看产品与包装、客服拿话术和回访名单、营销看宣传说的和用户用到的差在哪</li>
+        </ul>
+
+        <h4 class="reveal">HOLDOUT · 89 条手写评价（写完后没再改过）</h4>
+        <div class="stats reveal">
+          <div><b>0.64</b><span>只用规则的召回率</span></div>
+          <div><b>0.92</b><span>规则 + AI 兜底的召回率</span></div>
+          <div><b>0.89</b><span>规则 + AI 的精确率</span></div>
+          <div><b>$0.003</b><span>AI 兜底这 89 条的花费</span></div>
+        </div>
+        <h4 class="reveal">SIMULATION · 3800 条仿真评论（12 周，埋了 7 个事件）</h4>
+        <div class="stats reveal">
+          <div><b>373/373</b><span>水军、软文、无意义全部识别，零误伤</span></div>
+          <div><b>7/8</b><span>埋的趋势判对</span></div>
+          <div><b>0.73</b><span>“左耳断连”召回，纯度 1.00</span></div>
+          <div><b>$0.02</b><span>全量开 AI 跑一遍 · 约 20 秒</span></div>
+        </div>
+
+        <h4 class="reveal">SCREENS</h4>
+        <div class="gallery reveal">
+          <figure><img src="assets/review-overview.png" alt="总览：本周有效评价、Top 差评根因表、判断和近 8 周走势" loading="lazy"><figcaption class="tag">OVERVIEW</figcaption></figure>
+          <figure><img src="assets/review-trend.png" alt="趋势：六大根因按周的提及率折线" loading="lazy"><figcaption class="tag">TREND</figcaption></figure>
+          <figure><img src="assets/review-reports.png" alt="品控周报：需要马上处理的问题、集中在哪个版本、代表原话" loading="lazy"><figcaption class="tag">REPORT</figcaption></figure>
+        </div>
+        <div class="reveal" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px">
+          <a class="btn" href="lab/review/index.html" target="_blank" rel="noopener">OPEN LAB · 看板</a>
+        </div>
+        <p class="note reveal">品牌“栖声”、竞品“澜音”和全部评论都是仿真生成的；仿真集上的分类准确率接近满分，但规则就是对着它的句子库写的，不作数。可信的是手写留出集：第一批 65 条看过错例、按它改过送审规则，只能算开发集；第二批 89 条写完后没再改过，上面的数字来自它（AI 部分跑 3 遍，召回 0.92–0.93）。还漏的：“头梁异响 v2.0→v2.1 好转”差一点没过 99% 门槛，系统给的是“持平”。在线演示是这份仿真数据跑出来的看板快照。</p>
+      </div>
+    </div>
     <div class="divider"></div>
   </section>
 

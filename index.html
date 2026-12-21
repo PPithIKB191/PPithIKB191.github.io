@@ -129,7 +129,13 @@
   .dept b { position: relative; font: 700 clamp(18px, 2.1vw, 28px)/1 var(--display); letter-spacing: .04em; }
   .dept small { position: relative; font: 10px var(--display); letter-spacing: .16em; color: #9d978c; }
   .dept i { position: absolute; right: 10px; top: 10px; width: 6px; height: 6px; background: var(--orange); }
-  .dept:hover { transform: translateY(-3px); }
+  /* 科室徽标（symbol 在 body 开头）：线色跟随文字，强调块用 --acc，悬停变绿 */
+  .emb { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: square; stroke-linejoin: miter; --acc: var(--green); }
+  .emb-f { fill: currentColor; }
+  .emb-a { fill: var(--acc); stroke: var(--acc); }
+  .dept .emb { position: absolute; right: 12px; top: 12px; width: 44%; height: auto; aspect-ratio: 1; opacity: .92; transition: transform .25s; }
+  .dept:hover .emb { color: var(--green); }
+  .code-block .emb { position: absolute; right: 16px; top: 34px; width: 30%; aspect-ratio: 1; height: auto; }  .dept:hover { transform: translateY(-3px); }
   .dept:hover i { background: var(--green); }
 
   /* ============================================================ 作品档案 */
@@ -251,6 +257,45 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 科室徽标：48 网格，2.2 线宽，方头；每枚一个强调块（.a） -->
+    <symbol id="emb-trge" viewBox="0 0 48 48">
+      <circle class="emb-a" cx="24" cy="6" r="3.2"/>
+      <path d="M24 9.5V19M24 19L10 29V37M24 19V37M24 19L38 29V37"/>
+      <rect x="6.5" y="38.5" width="7" height="5"/><rect class="emb-a" x="20.5" y="38.5" width="7" height="5"/><rect x="34.5" y="38.5" width="7" height="5"/>
+    </symbol>
+    <symbol id="emb-eval" viewBox="0 0 48 48">
+      <path d="M7 5H29L35 11V25M7 5V43H23"/>
+      <path d="M12 14H28M12 20H24M12 26H20"/>
+      <circle cx="33" cy="33" r="8"/>
+      <path d="M33 22V25.5M33 40.5V44M22 33H25.5M40.5 33H44"/>
+      <rect class="emb-a" x="30.5" y="30.5" width="5" height="5"/>
+    </symbol>
+    <symbol id="emb-rviw" viewBox="0 0 48 48">
+      <path d="M5 6H43V32H21L12 41V32H5Z"/>
+      <path d="M11 14H37M11 20H31M11 26H17"/>
+      <rect class="emb-a" x="21" y="23.5" width="12" height="5"/>
+    </symbol>
+    <symbol id="emb-mods" viewBox="0 0 48 48">
+      <path d="M24 21L7 7L5 27Z"/>
+      <path d="M24 27L10 31L16 43Z"/>
+      <path class="emb-f" d="M24 21L41 7L43 27Z"/>
+      <path class="emb-f" d="M24 27L38 31L32 43Z"/>
+      <path d="M24 13V41"/>
+      <rect class="emb-a" x="21.5" y="8" width="5" height="5"/>
+    </symbol>
+    <symbol id="emb-pxsr" viewBox="0 0 48 48">
+      <path class="emb-f" d="M5 5H12V41H5Z"/>
+      <path d="M15 5H22V27H15Z"/>
+      <path class="emb-f" d="M25 5H32V33H25Z"/>
+      <path d="M35 5H42V17H35Z"/>
+      <rect class="emb-a" x="25" y="37" width="7" height="3"/><rect class="emb-a" x="25" y="42.5" width="7" height="1.8"/>
+      <rect x="5" y="44" width="7" height="1.6" class="emb-f"/>
+    </symbol>
+  </defs>
+</svg>
+
 
 <!-- ======================= OS 外框 ======================= -->
 <div class="fade top"></div><div class="fade bot"></div><div class="fade top dk"></div><div class="fade bot dk"></div>
@@ -285,11 +330,11 @@
           <tr><td>INDEX</td><td>点下面的科室方块，直接跳到对应档案</td></tr>
         </table>
         <div class="depts">
-          <a class="dept" href="#trge"><i></i><small>TOOL</small><b>TRGE</b></a>
-          <a class="dept" href="#eval"><i></i><small>TOOL</small><b>EVAL</b></a>
-          <a class="dept" href="#rviw"><i></i><small>TOOL</small><b>RVIW</b></a>
-          <a class="dept" href="#mods"><i></i><small>MOD</small><b>MODS</b></a>
-          <a class="dept" href="#pxsr"><i></i><small>LAB</small><b>PXSR</b></a>
+          <a class="dept" href="#trge"><svg class="emb" aria-hidden="true"><use href="#emb-trge"/></svg><small>TOOL</small><b>TRGE</b></a>
+          <a class="dept" href="#eval"><svg class="emb" aria-hidden="true"><use href="#emb-eval"/></svg><small>TOOL</small><b>EVAL</b></a>
+          <a class="dept" href="#rviw"><svg class="emb" aria-hidden="true"><use href="#emb-rviw"/></svg><small>TOOL</small><b>RVIW</b></a>
+          <a class="dept" href="#mods"><svg class="emb" aria-hidden="true"><use href="#emb-mods"/></svg><small>MOD</small><b>MODS</b></a>
+          <a class="dept" href="#pxsr"><svg class="emb" aria-hidden="true"><use href="#emb-pxsr"/></svg><small>LAB</small><b>PXSR</b></a>
         </div>
         <div class="loaded">ARCHIVE OS READY</div>
       </div>
@@ -301,7 +346,7 @@
     <div class="sect-h"><span class="no">01</span><h2>TOOL</h2><span class="cn">工具 · 工程</span><span class="r">FILE-002 — 004</span></div>
     <div class="dossier" id="trge" data-code="SECT.01" data-name="TOOL / TRIAGE">
       <aside class="side reveal">
-        <div class="code-block"><i></i><span>TOOL / PY</span><b>TRGE</b></div>
+        <div class="code-block"><i></i><span>TOOL / PY</span><svg class="emb" aria-hidden="true"><use href="#emb-trge"/></svg><b>TRGE</b></div>
         <table class="info">
           <tr><td>TYPE</td><td>工单分诊引擎 · 附静态演示</td></tr>
           <tr><td>STACK</td><td>Python · jieba · DeepSeek API · pywebview</td></tr>
@@ -368,7 +413,7 @@
     <div class="subdiv"></div>
     <div class="dossier" id="eval" data-code="SECT.01" data-name="TOOL / POLICY RAG">
       <aside class="side reveal">
-        <div class="code-block"><i></i><span>TOOL / PY</span><b>EVAL</b></div>
+        <div class="code-block"><i></i><span>TOOL / PY</span><svg class="emb" aria-hidden="true"><use href="#emb-eval"/></svg><b>EVAL</b></div>
         <table class="info">
           <tr><td>TYPE</td><td>RAG 问答服务 · 附静态演示</td></tr>
           <tr><td>STACK</td><td>Python 标准库 · BM25 检索 · DeepSeek API</td></tr>
@@ -425,7 +470,7 @@
     <div class="subdiv"></div>
     <div class="dossier" id="rviw" data-code="SECT.01" data-name="TOOL / REVIEW INSIGHT">
       <aside class="side reveal">
-        <div class="code-block"><i></i><span>TOOL / PY</span><b>RVIW</b></div>
+        <div class="code-block"><i></i><span>TOOL / PY</span><svg class="emb" aria-hidden="true"><use href="#emb-rviw"/></svg><b>RVIW</b></div>
         <table class="info">
           <tr><td>TYPE</td><td>评价分析引擎 · 附静态演示</td></tr>
           <tr><td>STACK</td><td>Python · 正则规则 · 统计检验 · DeepSeek API · pywebview</td></tr>
@@ -485,7 +530,7 @@
     <div class="sect-h"><span class="no">02</span><h2>MODS</h2><span class="cn">游戏 mod</span><span class="r">FILE-005</span></div>
     <div class="dossier">
       <aside class="side reveal">
-        <div class="code-block"><i></i><span>MOD / C#</span><b>MODS</b></div>
+        <div class="code-block"><i></i><span>MOD / C#</span><svg class="emb" aria-hidden="true"><use href="#emb-mods"/></svg><b>MODS</b></div>
         <table class="info">
           <tr><td>GAME</td><td>雨中冒险 2（Risk of Rain 2）</td></tr>
           <tr><td>STACK</td><td>C# · BepInEx · R2API · Unity</td></tr>
@@ -526,7 +571,7 @@
     <div class="sect-h"><span class="no">03</span><h2>PXSR</h2><span class="cn">视觉实验</span><span class="r">FILE-006</span></div>
     <div class="dossier">
       <aside class="side reveal">
-        <div class="code-block"><i></i><span>LAB / WEB</span><b>PXSR</b></div>
+        <div class="code-block"><i></i><span>LAB / WEB</span><svg class="emb" aria-hidden="true"><use href="#emb-pxsr"/></svg><b>PXSR</b></div>
         <table class="info">
           <tr><td>TYPE</td><td>浏览器小工具，单个 HTML</td></tr>
           <tr><td>STACK</td><td>Canvas · 原生 JavaScript</td></tr>

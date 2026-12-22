@@ -200,8 +200,21 @@
   .body p.plain, .plain { display: flex; gap: 14px; align-items: baseline; max-width: 860px; margin: 2px 0 26px; padding: 11px 16px; background: var(--ink); color: var(--bg); font-size: 15px; line-height: 1.7; }
   .plain::before { content: "VALUE"; flex: none; font: 700 10px var(--display); letter-spacing: .22em; color: var(--green); }
   .mnav-btn, .mnav { display: none; }
-  .subdiv { height: 0; border-top: 1px dashed var(--line-2); margin: 16px 0 64px; }
   .dossier[id] { scroll-margin-top: 110px; }
+  .dossier[hidden] { display: none; }
+  /* 工具切换：三款工具共用一个模块，一次只展开一款 */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 44px; scroll-margin-top: 110px; }
+  .tab { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 14px 18px; border: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); text-align: left; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+  .tab .emb { width: 38px; height: 38px; flex: none; }
+  .tab b { display: block; font: 700 24px/1 var(--display); letter-spacing: .04em; }
+  .tab small { display: block; margin-top: 6px; font: 12px/1.4 var(--body); color: var(--ink-2); }
+  .tab:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); box-shadow: inset 0 -3px 0 var(--green); }
+  .tab[aria-selected="true"] small { color: #b5afa4; }
+  .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .others { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 30px; padding-top: 16px; border-top: 1px dashed var(--line-2); font-size: 13px; color: var(--ink-3); }
+  .others a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+  .others a:hover { border-color: var(--ink); }
   .divider { height: 1px; background: var(--line-2); margin: 40px 0 0; position: relative; }
   .divider::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; background: var(--ink); }
 
@@ -244,6 +257,9 @@
     .gallery { grid-template-columns: 1fr; grid-auto-rows: 180px; } .gallery figure:first-child { grid-row: auto; }
     .depts { grid-template-columns: repeat(2, 1fr); }
     .os-bl, .os-br { display: none; }
+    .tabs { gap: 6px; margin-bottom: 30px; }
+    .tab { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 10px; }
+    .tab .emb { width: 28px; height: 28px; } .tab b { font-size: 19px; } .tab small { font-size: 11px; }
     .mnav-btn { display: grid; place-items: center; position: fixed; z-index: 60; right: 14px; bottom: 14px; width: 44px; height: 44px; border: 0; background: var(--ink); color: var(--bg); font: 700 9px var(--display); letter-spacing: .16em; cursor: pointer; }
     .mnav-btn::after { content: ""; position: absolute; right: 6px; top: 6px; width: 5px; height: 5px; background: var(--green); }
     .mnav { position: fixed; z-index: 60; right: 14px; bottom: 66px; min-width: 200px; background: var(--ink); padding: 6px 0; }
@@ -344,7 +360,12 @@
   <!-- ======================= 01 TOOL 工具（分诊台 · 评测台 · 评价归因） ======================= -->
   <section id="tool" data-code="SECT.01" data-name="TOOL">
     <div class="sect-h"><span class="no">01</span><h2>TOOL</h2><span class="cn">工具 · 工程</span><span class="r">FILE-002 — 004</span></div>
-    <div class="dossier" id="trge" data-code="SECT.01" data-name="TOOL / TRIAGE">
+    <div class="tabs" id="toolTabs" role="tablist" aria-label="选择工具">
+      <button class="tab" type="button" role="tab" id="tab-trge" data-tool="trge" aria-controls="trge" aria-selected="true"><svg class="emb" aria-hidden="true"><use href="#emb-trge"/></svg><span><b>TRGE</b><small>工单分诊</small></span></button>
+      <button class="tab" type="button" role="tab" id="tab-eval" data-tool="eval" aria-controls="eval" aria-selected="false"><svg class="emb" aria-hidden="true"><use href="#emb-eval"/></svg><span><b>EVAL</b><small>制度问答评测</small></span></button>
+      <button class="tab" type="button" role="tab" id="tab-rviw" data-tool="rviw" aria-controls="rviw" aria-selected="false"><svg class="emb" aria-hidden="true"><use href="#emb-rviw"/></svg><span><b>RVIW</b><small>评价归因</small></span></button>
+    </div>
+    <div class="dossier" id="trge" role="tabpanel" aria-labelledby="tab-trge" data-code="SECT.01" data-name="TOOL / TRIAGE">
       <aside class="side reveal">
         <div class="code-block"><i></i><span>TOOL / PY</span><svg class="emb" aria-hidden="true"><use href="#emb-trge"/></svg><b>TRGE</b></div>
         <table class="info">
@@ -408,10 +429,10 @@
           <a class="btn" href="lab/triage/dashboard.html" target="_blank" rel="noopener">OPEN LAB · 看板快照</a>
         </div>
         <p class="note reveal">真实工单涉及玩家信息，不公开内容，只放汇总数字（那一轮用的是早期版本）。压力测试集是自己写的，故意撒满错别字；准确率只能在带标准答案的仿真集上算。截图都来自测试数据，游戏《回声港》是虚构的；在线看板快照是 512 条仿真工单跑出来的，玩家 ID 等均为生成数据。分诊引擎和界面是分开的，可封装成接口接入客服工单系统或飞书 / 企业微信 / 钉钉。</p>
+        <div class="others"><span>其他工具</span><a href="#eval">EVAL · 制度问答评测</a><a href="#rviw">RVIW · 评价归因</a></div>
       </div>
     </div>
-    <div class="subdiv"></div>
-    <div class="dossier" id="eval" data-code="SECT.01" data-name="TOOL / POLICY RAG">
+    <div class="dossier" id="eval" role="tabpanel" aria-labelledby="tab-eval" data-code="SECT.01" data-name="TOOL / POLICY RAG">
       <aside class="side reveal">
         <div class="code-block"><i></i><span>TOOL / PY</span><svg class="emb" aria-hidden="true"><use href="#emb-eval"/></svg><b>EVAL</b></div>
         <table class="info">
@@ -465,10 +486,10 @@
           <a class="btn" href="lab/rag/index.html" target="_blank" rel="noopener">OPEN LAB · 问答回放</a>
         </div>
         <p class="note reveal">公司“澄川科技”和全部文档都是虚构的。80 道题、语料和改进方案出自同一人，C4 满分可能偏乐观，真实水平要看他人出题的盲测（还没做）。在线演示是静态版：问答页只能回放这 80 题在五档下的真实回答，当前为静态演示；问答后端是独立服务，可封装成接口接入飞书 / 企业微信 / 钉钉机器人。</p>
+        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#rviw">RVIW · 评价归因</a></div>
       </div>
     </div>
-    <div class="subdiv"></div>
-    <div class="dossier" id="rviw" data-code="SECT.01" data-name="TOOL / REVIEW INSIGHT">
+    <div class="dossier" id="rviw" role="tabpanel" aria-labelledby="tab-rviw" data-code="SECT.01" data-name="TOOL / REVIEW INSIGHT">
       <aside class="side reveal">
         <div class="code-block"><i></i><span>TOOL / PY</span><svg class="emb" aria-hidden="true"><use href="#emb-rviw"/></svg><b>RVIW</b></div>
         <table class="info">
@@ -520,6 +541,7 @@
           <a class="btn" href="lab/review/index.html" target="_blank" rel="noopener">OPEN LAB · 看板</a>
         </div>
         <p class="note reveal">品牌“栖声”、竞品“澜音”和全部评论都是仿真生成的；仿真集上的分类准确率接近满分，但规则就是对着它的句子库写的，不作数。可信的是手写留出集：第一批 65 条看过错例、按它改过送审规则，只能算开发集；第二批 89 条写完后没再改过，上面的数字来自它（AI 部分跑 3 遍，召回 0.92–0.93）。还漏的：“头梁异响 v2.0→v2.1 好转”差一点没过 99% 门槛，系统给的是“持平”。在线演示是这份仿真数据跑出来的看板快照。分析流程不依赖界面，可封装成定时任务，把三份周报推送到飞书 / 企业微信 / 钉钉群。</p>
+        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#eval">EVAL · 制度问答评测</a></div>
       </div>
     </div>
     <div class="divider"></div>
@@ -759,6 +781,33 @@ addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
+/* ---------- 工具切换：一次只显示一款；页内链接和网址里的 #trge / #eval / #rviw 会自动切过去 */
+const toolBar = document.getElementById("toolTabs"), toolTabs = [...toolBar.querySelectorAll(".tab")];
+const isTool = id => toolTabs.some(t => t.dataset.tool === id);
+function pickTool(id) {
+  toolTabs.forEach(t => {
+    const on = t.dataset.tool === id;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.dataset.tool).hidden = !on;
+  });
+}
+const openHash = () => { const id = location.hash.slice(1); if (isTool(id)) { pickTool(id); toolBar.scrollIntoView({ behavior: "instant" }); } };
+toolTabs.forEach((t, i) => {
+  t.onclick = () => { pickTool(t.dataset.tool); history.replaceState(null, "", "#" + t.dataset.tool); onScroll(); };
+  t.onkeydown = e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return;
+    e.preventDefault(); const n = toolTabs[(i + step + toolTabs.length) % toolTabs.length]; n.focus(); n.click();
+  };
+});
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'), id = a && a.getAttribute("href").slice(1);
+  if (!a || !isTool(id)) return;
+  e.preventDefault(); if (location.hash !== "#" + id) history.pushState(null, "", "#" + id); openHash(); onScroll();
+});
+addEventListener("hashchange", () => { openHash(); onScroll(); });
+pickTool("trge"); openHash();
+if (document.readyState !== "complete") addEventListener("load", () => { if (scrollY < innerHeight) openHash(); }, { once: true });   // 浏览器自己的锚点定位可能把位置冲掉，载入完再对一次
+
 /* ---------- 外框：当前科室、导航高亮、侧轨进度、黑色档案反色 */
 const zones = [...document.querySelectorAll("[data-code]")];
 const code = document.getElementById("sectCode"), nm = document.getElementById("sectName"), dot = document.getElementById("railDot");
@@ -766,7 +815,7 @@ const rail = document.querySelector(".rail");
 function onScroll() {
   const y = scrollY + innerHeight * .35;
   let cur = zones[0];
-  for (const z of zones) if (z.getBoundingClientRect().top + scrollY <= y) cur = z;
+  for (const z of zones) if (!z.hidden && z.getBoundingClientRect().top + scrollY <= y) cur = z;
   code.textContent = cur.dataset.code; nm.textContent = cur.dataset.name;
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === (cur.closest("section") || cur).id));
   const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);

@@ -1,5 +1,5 @@
 /* PPith TERMINAL · 3D 首屏。原生 WebGL2，无依赖。
-   一台终端机，五个作品是五个抽屉：点开 → 滑出 → 翻起屏幕。
+   一台终端机，每个作品一个抽屉：点开 → 滑出 → 翻起屏幕。
    文案直接读页面里的档案（标题、VALUE、STACK、链接），改档案这里自动跟着变。
    浏览器不支持 WebGL2 时什么都不做，页面保留原来的人员卡。 */
 (() => {
@@ -13,14 +13,16 @@ const INK = "#151515", DARK = "#1c1c1c", PAPER = "#EDEAE3", CREAM = "#f0ede6", G
 const DISPLAY = getComputedStyle(document.documentElement).getPropertyValue("--display");
 const BODY = getComputedStyle(document.documentElement).getPropertyValue("--body");
 
-/* ============================================================ 五个抽屉 */
+/* ============================================================ 抽屉（加作品只改这里和页面里的 .slot 按钮，机身高度会跟着变） */
 const WORKS = [
   { id: "trge", kind: "TOOL", cn: "工单分诊", shot: "assets/triage-stress.jpg", big: "44%", small: "真实工单自动处理" },
   { id: "eval", kind: "TOOL", cn: "制度问答评测", shot: "assets/rag-hard.png", big: "87→100%", small: "80 题准确率，基线到最终" },
   { id: "rviw", kind: "TOOL", cn: "评价归因", shot: "assets/review-overview.png", big: "0.92", small: "留出集召回，规则 + AI" },
+  { id: "boxc", kind: "TOOL", cn: "外箱验货", shot: "assets/boxc-screens.png", big: "5 项", small: "标签逐项核对 · 流程原型" },
   { id: "mods", kind: "MOD", cn: "圣宣", shot: null, big: "C#", small: "《雨中冒险 2》人物 mod" },
   { id: "pxsr", kind: "LAB", cn: "像素排序", shot: "assets/pixelsort.png", big: "1 HTML", small: "浏览器里直接用" },
 ];
+const N = WORKS.length, NN = String(N).padStart(2, "0");
 
 /* ============================================================ 矩阵（列主序） */
 const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
@@ -188,7 +190,7 @@ gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
 gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depthTex, 0);
 gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 const SUN = norm([-.62, 1.05, .8]);
-const LVP = (() => { const e = 5.6, v = look(SUN.map((c, i) => c * 12 + [0, 1.8, .6][i]), [0, 1.8, .6]).m, n = 1, f = 25; return mul(new Float32Array([1 / e, 0, 0, 0, 0, 1 / e, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]), v); })();
+const LVP = (() => { const e = 5.6, v = look(SUN.map((c, i) => c * 12 + [0, 1.8 + (N - 5) * .3, .6][i]), [0, 1.8 + (N - 5) * .3, .6]).m, n = 1, f = 25; return mul(new Float32Array([1 / e, 0, 0, 0, 0, 1 / e, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]), v); })();
 
 /* ============================================================ 搭模型 */
 const lin = hex => [1, 3, 5].map(i => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; });
@@ -199,14 +201,14 @@ const root = { m: T(0, 0, 0) }, meshes = [];
 const add = (geo, mat, x, y, z, o = {}) => { const e = { geo, mat, m: o.rot ? mul(T(x, y, z), o.rot) : T(x, y, z), g: o.g || root, cast: o.cast !== false && !o.decal, tex: o.tex, decal: o.decal }; meshes.push(e); return e; };
 const texMat = (o = {}) => M("#ffffff", o);
 
-const W = 3.7, D = 2.5, FRONT = D / 2, Y0 = .34, PITCH = .61, BH = .55, RACK = PITCH * 5 + .06, TOP = Y0 + RACK, HEAD = 1.2;
+const W = 3.7, D = 2.5, FRONT = D / 2, Y0 = .34, PITCH = .61, BH = .55, RACK = PITCH * N + .06, TOP = Y0 + RACK, HEAD = 1.2, EX = (N - 5) * PITCH;   // EX：比五层多出来的高度，镜头按它后退、上抬
 // 脚、底座、两侧墙、背板、隔板
 for (const x of [-1.5, 1.5]) for (const z of [-.9, .9]) add(box(.42, .14, .42, .05), mRubber, x, .07, z);
 add(box(W + .24, .24, D + .24, .07), mShell2, 0, .23, 0);
 for (const s of [-1, 1]) add(box(.18, RACK + .06, D, .05), mShell, s * (W / 2 - .09), Y0 + RACK / 2, 0);
 add(box(W - .2, RACK, .14, .02), mShell, 0, Y0 + RACK / 2, -FRONT + .08);
 add(box(W - .34, RACK, .04, .01), mInside, 0, Y0 + RACK / 2, -FRONT + .18);
-for (let i = 0; i <= 5; i++) add(box(W - .34, .045, D - .24, .01), mInside, 0, Y0 + .03 + i * PITCH, .02);
+for (let i = 0; i <= N; i++) add(box(W - .34, .045, D - .24, .01), mInside, 0, Y0 + .03 + i * PITCH, .02);
 // 机头：屏幕、旋钮、按键、提手
 const HY = TOP + HEAD / 2 + .03;
 add(box(W + .24, HEAD, D + .1, .12, 6), mShell, 0, HY, 0);
@@ -226,7 +228,7 @@ for (const s of [-1, 1]) {
 }
 
 const blades = WORKS.map((w, i) => {
-  const y = Y0 + .06 + (4 - i) * PITCH + PITCH / 2, g = { m: root.m }, lid = { m: root.m };
+  const y = Y0 + .06 + (N - 1 - i) * PITCH + PITCH / 2, g = { m: root.m }, lid = { m: root.m };
   const b = { ...w, i, y, g, lid, out: STILL ? 0 : 1.5, vo: 0, up: 0, vu: 0, hot: 0, wait: .35 + i * .16 };
   const P = { g };
   // 抽屉局部坐标：z=0 是面板正面
@@ -258,7 +260,7 @@ const ringTex = paint(2048, 2048, (g, w) => {
 });
 const floor = { geo: plane(12, 12), m: mul(T(0, .001, 0), RX(-Math.PI / 2)) };
 
-let term = { line: "ARCHIVE OS READY", sub: "05 WORKS ON FILE", arc: STILL ? 1 : 0 };
+let term = { line: "ARCHIVE OS READY", sub: NN + " WORKS ON FILE", arc: STILL ? 1 : 0 };
 const drawTerm = (g, w, h) => {
   g.fillStyle = "#101110"; g.fillRect(0, 0, w, h);
   g.strokeStyle = "rgba(255,255,255,.05)"; g.lineWidth = 2; for (let y = 5; y < h; y += 8) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
@@ -273,7 +275,7 @@ add(plane(1.5, .5), texMat({ rough: .5 }), W / 2 + .122, HY - .02, .25, { decal:
   mark(g, 130, h / 2, 82, INK, PAPER); text(g, SITE.en.toUpperCase(), 268, 150, `700 104px ${DISPLAY}`, INK, 5); text(g, "PERSONAL ARCHIVE OS", 272, 206, `400 34px ${DISPLAY}`, "#6d685e", 7); }) });
 add(plane(.5, .62), texMat({ rough: .5 }), W / 2 + .003, TOP - .62, .72, { decal: true, rot: RY(Math.PI / 2), tex: paint(400, 496, (g, w, h) => {
   g.fillStyle = INK; g.fillRect(0, 0, w, h); g.save(); g.beginPath(); g.rect(0, h - 90, w, 90); g.clip(); g.fillStyle = ORANGE; for (let x = -100; x < w + 100; x += 92) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + 46, h); g.lineTo(x + 136, h - 90); g.lineTo(x + 90, h - 90); g.fill(); } g.restore();
-  text(g, "05", 34, 200, `700 210px ${DISPLAY}`, CREAM); text(g, "WORKS", 40, 278, `700 58px ${DISPLAY}`, CREAM, 8); text(g, "REV. 2026.12", 42, 344, `400 36px ${DISPLAY}`, "#9d978c", 4); }) });
+  text(g, NN, 34, 200, `700 210px ${DISPLAY}`, CREAM); text(g, "WORKS", 40, 278, `700 58px ${DISPLAY}`, CREAM, 8); text(g, "REV. 2026.12", 42, 344, `400 36px ${DISPLAY}`, "#9d978c", 4); }) });
 
 blades.forEach(b => {
   const code = b.id.toUpperCase(), no = String(b.i + 1).padStart(2, "0");
@@ -288,7 +290,7 @@ blades.forEach(b => {
   b.face.tex = paint(1620, 250, face(null));
   b.card.tex = paint(1116, 720, (g, w, h) => {
     g.fillStyle = PAPER; g.fillRect(0, 0, w, h); g.fillStyle = INK; g.fillRect(0, 0, 300, 74); text(g, "FILE " + code, 26, 52, `700 38px ${DISPLAY}`, PAPER, 5);
-    text(g, no + " / 05", w - 40, 54, `400 34px ${DISPLAY}`, "#8a857b", 4, "right");
+    text(g, no + " / " + NN, w - 40, 54, `400 34px ${DISPLAY}`, "#8a857b", 4, "right");
     g.font = `700 270px ${DISPLAY}`; const k = Math.min(1, (w - 90) / g.measureText(b.big).width);
     text(g, b.big, 40, 420, `700 ${270 * k | 0}px ${DISPLAY}`, INK); g.fillStyle = INK; g.fillRect(44, 492, w - 88, 4);
     text(g, b.small, 44, 584, `400 62px ${BODY}`, "#4a4741"); g.fillStyle = GREEN; g.fillRect(44, 636, 30, 30);
@@ -312,7 +314,7 @@ const loadShot = b => {   // 截图等要看了再下
 
 /* ============================================================ 镜头与状态 */
 const rad = Math.PI / 180, FOV = Math.tan(13 * rad);
-const cam = { az: STILL ? 30 : 78, el: 15, ty: 2.55, tz: 0, tx: 0, d: 1, v: {} };
+const cam = { az: STILL ? 30 : 78, el: 15, ty: 2.55 + (WORKS.length - 5) * .3, tz: 0, tx: 0, d: 1, v: {} };
 let drag = { az: 0, el: 0, on: false, moved: 0 }, par = { x: 0, y: 0 }, open = null, hover = null, view, tanX, shift = 0, dist = 14, res = 1, intro = STILL ? 9 : 0;
 const spring = (o, k, goal, dt, w = 7) => { const v = o.v[k] || 0, x = o[k] - goal, t = (v + w * x) * dt, e = Math.exp(-w * dt); o.v[k] = (v - w * t) * e; o[k] = goal + (x + t) * e; return Math.abs(o[k] - goal) > 1e-3 || Math.abs(o.v[k]) > 1e-3; };
 function step(dt) {
@@ -321,7 +323,7 @@ function step(dt) {
   const az = (b ? 27 : 32) + drag.az + par.x * 5, el = (b ? 29 : 13) + drag.el + par.y * 3;
   busy = spring(cam, "az", Math.max(-62, Math.min(78, az)), dt, drag.on ? 18 : 4.5) | busy;
   busy = spring(cam, "el", Math.max(3, Math.min(52, el)), dt, drag.on ? 18 : 4.5) | busy;
-  busy = spring(cam, "ty", b ? 2.4 + (b.y - 2) * .2 : 2.45, dt, 4) | busy;
+  busy = spring(cam, "ty", b ? 2.4 + EX * .4 + (b.y - 2 - EX / 2) * .2 : 2.45 + EX / 2, dt, 4) | busy;
   busy = spring(cam, "tz", b ? 1.0 : 0, dt, 4) | busy;
   busy = spring(cam, "d", b ? (wide ? .97 : 1.08) : 1, dt, 4) | busy;
   for (const b of blades) {
@@ -343,7 +345,7 @@ function resize() {
   const asp = r.width / Math.max(1, r.height), wide = innerWidth > 1100;
   shift = wide ? .43 : 0; tanX = FOV * asp;
   // 竖向放得下整台机器，横向放得下转起来的宽度
-  dist = Math.max((wide ? 3.95 : 3.3) / FOV, (wide ? 5.0 : 3.35) / tanX);
+  dist = Math.max(((wide ? 3.95 : 3.3) + EX * .55) / FOV, (wide ? 5.0 : 3.35) / tanX);
 }
 function render() {
   const d = dist * cam.d, a = cam.az * rad, e = cam.el * rad, at = [cam.tx, cam.ty, cam.tz];
@@ -409,7 +411,7 @@ function select(b) {
   open = b; hero.classList.toggle("opened", !!b);
   slotBtns.forEach((s, i) => s.setAttribute("aria-pressed", b === blades[i]));
   drag.az = drag.el = 0;
-  term.line = b ? "READING " + b.id.toUpperCase() : "ARCHIVE OS READY"; term.sub = b ? b.cn : "05 WORKS ON FILE"; termTex.redo(drawTerm);
+  term.line = b ? "READING " + b.id.toUpperCase() : "ARCHIVE OS READY"; term.sub = b ? b.cn : NN + " WORKS ON FILE"; termTex.redo(drawTerm);
   panel.replaceChildren();
   if (b) {
     loadShot(b);

@@ -9,11 +9,11 @@
 <meta property="og:url" content="https://ppithikb191.github.io/">
 <meta property="og:site_name" content="PPith的个人终端">
 <meta property="og:title" content="PPith的个人终端">
-<meta property="og:description" content="个人作品档案：工单分诊、制度问答评测、评价归因三个工程工具，一个游戏 mod，一个视觉小实验；工具和实验可在线打开。">
+<meta property="og:description" content="个人作品档案：工单分诊、制度问答评测、评价归因、外箱验货四个工程工具，一个游戏 mod，一个视觉小实验；工具和实验可在线打开。">
 <meta property="og:image" content="https://ppithikb191.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PPith TERMINAL：TRGE、EVAL、RVIW、MODS、PXSR 五个档案">
+<meta property="og:image:alt" content="PPith TERMINAL：TRGE、EVAL、RVIW、BOXC、MODS、PXSR 六个档案">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23151515'/%3E%3Cpath d='M16 4.5 A11.5 11.5 0 1 1 7.9 7.9' fill='none' stroke='%23EDEAE3' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23EDEAE3'/%3E%3Ccircle cx='11.6' cy='5.4' r='2' fill='%23A8E61D'/%3E%3C/svg%3E">
 <style>
@@ -202,8 +202,8 @@
   .mnav-btn, .mnav { display: none; }
   .dossier[id] { scroll-margin-top: 110px; }
   .dossier[hidden] { display: none; }
-  /* 工具切换：三款工具共用一个模块，一次只展开一款 */
-  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 44px; scroll-margin-top: 110px; }
+  /* 工具切换：四款工具共用一个模块，一次只展开一款 */
+  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 44px; scroll-margin-top: 110px; }
   .tab { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 14px 18px; border: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); text-align: left; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
   .tab .emb { width: 38px; height: 38px; flex: none; }
   .tab b { display: block; font: 700 24px/1 var(--display); letter-spacing: .04em; }
@@ -257,7 +257,7 @@
     .gallery { grid-template-columns: 1fr; grid-auto-rows: 180px; } .gallery figure:first-child { grid-row: auto; }
     .depts { grid-template-columns: repeat(2, 1fr); }
     .os-bl, .os-br { display: none; }
-    .tabs { gap: 6px; margin-bottom: 30px; }
+    .tabs { grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 30px; }
     .tab { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 10px; }
     .tab .emb { width: 28px; height: 28px; } .tab b { font-size: 19px; } .tab small { font-size: 11px; }
     .mnav-btn { display: grid; place-items: center; position: fixed; z-index: 60; right: 14px; bottom: 14px; width: 44px; height: 44px; border: 0; background: var(--ink); color: var(--bg); font: 700 9px var(--display); letter-spacing: .16em; cursor: pointer; }
@@ -339,6 +339,11 @@
       <path d="M11 14H37M11 20H31M11 26H17"/>
       <rect class="emb-a" x="21" y="23.5" width="12" height="5"/>
     </symbol>
+    <symbol id="emb-boxc" viewBox="0 0 48 48">
+      <path d="M24 5L42 14V34L24 43L6 34V14Z"/>
+      <path d="M6 14L24 23L42 14M24 23V43"/>
+      <path class="emb-a" d="M29.5 28.5L36.5 25V30.5L29.5 34Z"/>
+    </symbol>
     <symbol id="emb-mods" viewBox="0 0 48 48">
       <path d="M24 21L7 7L5 27Z"/>
       <path d="M24 27L10 31L16 43Z"/>
@@ -378,10 +383,10 @@
       <h1><span data-name>PPith</span><span class="o">TERMINAL</span></h1></div>
       <div id="stage"><canvas id="gl" aria-hidden="true"></canvas></div>
       <div class="meta-row">
-        <div>WORKS<b>05</b></div><div>DEPTS<b>03</b></div><div>STATUS<b style="color:var(--orange)">ACTIVE</b></div>
+        <div>WORKS<b>06</b></div><div>DEPTS<b>03</b></div><div>STATUS<b style="color:var(--orange)">ACTIVE</b></div>
       </div>
       <div class="h3-ui">
-        <div class="slots" role="group" aria-label="打开抽屉"><button type="button" class="slot" aria-pressed="false">TRGE</button><button type="button" class="slot" aria-pressed="false">EVAL</button><button type="button" class="slot" aria-pressed="false">RVIW</button><button type="button" class="slot" aria-pressed="false">MODS</button><button type="button" class="slot" aria-pressed="false">PXSR</button></div>
+        <div class="slots" role="group" aria-label="打开抽屉"><button type="button" class="slot" aria-pressed="false">TRGE</button><button type="button" class="slot" aria-pressed="false">EVAL</button><button type="button" class="slot" aria-pressed="false">RVIW</button><button type="button" class="slot" aria-pressed="false">BOXC</button><button type="button" class="slot" aria-pressed="false">MODS</button><button type="button" class="slot" aria-pressed="false">PXSR</button></div>
         <p class="h3-hint">拖动旋转，点抽屉打开</p>
         <div id="h3panel" aria-live="polite"></div>
       </div>
@@ -400,6 +405,7 @@
           <a class="dept" href="#trge"><svg class="emb" aria-hidden="true"><use href="#emb-trge"/></svg><small>TOOL</small><b>TRGE</b></a>
           <a class="dept" href="#eval"><svg class="emb" aria-hidden="true"><use href="#emb-eval"/></svg><small>TOOL</small><b>EVAL</b></a>
           <a class="dept" href="#rviw"><svg class="emb" aria-hidden="true"><use href="#emb-rviw"/></svg><small>TOOL</small><b>RVIW</b></a>
+          <a class="dept" href="#boxc"><svg class="emb" aria-hidden="true"><use href="#emb-boxc"/></svg><small>TOOL</small><b>BOXC</b></a>
           <a class="dept" href="#mods"><svg class="emb" aria-hidden="true"><use href="#emb-mods"/></svg><small>MOD</small><b>MODS</b></a>
           <a class="dept" href="#pxsr"><svg class="emb" aria-hidden="true"><use href="#emb-pxsr"/></svg><small>LAB</small><b>PXSR</b></a>
         </div>
@@ -408,13 +414,14 @@
     </div>
   </section>
 
-  <!-- ======================= 01 TOOL 工具（分诊台 · 评测台 · 评价归因） ======================= -->
+  <!-- ======================= 01 TOOL 工具（分诊台 · 评测台 · 评价归因 · 外箱验货） ======================= -->
   <section id="tool" data-code="SECT.01" data-name="TOOL">
-    <div class="sect-h"><span class="no">01</span><h2>TOOL</h2><span class="cn">工具 · 工程</span><span class="r">FILE-002 — 004</span></div>
+    <div class="sect-h"><span class="no">01</span><h2>TOOL</h2><span class="cn">工具 · 工程</span><span class="r">FILE-002 — 005</span></div>
     <div class="tabs" id="toolTabs" role="tablist" aria-label="选择工具">
       <button class="tab" type="button" role="tab" id="tab-trge" data-tool="trge" aria-controls="trge" aria-selected="true"><svg class="emb" aria-hidden="true"><use href="#emb-trge"/></svg><span><b>TRGE</b><small>工单分诊</small></span></button>
       <button class="tab" type="button" role="tab" id="tab-eval" data-tool="eval" aria-controls="eval" aria-selected="false"><svg class="emb" aria-hidden="true"><use href="#emb-eval"/></svg><span><b>EVAL</b><small>制度问答评测</small></span></button>
       <button class="tab" type="button" role="tab" id="tab-rviw" data-tool="rviw" aria-controls="rviw" aria-selected="false"><svg class="emb" aria-hidden="true"><use href="#emb-rviw"/></svg><span><b>RVIW</b><small>评价归因</small></span></button>
+      <button class="tab" type="button" role="tab" id="tab-boxc" data-tool="boxc" aria-controls="boxc" aria-selected="false"><svg class="emb" aria-hidden="true"><use href="#emb-boxc"/></svg><span><b>BOXC</b><small>外箱验货</small></span></button>
     </div>
     <div class="dossier" id="trge" role="tabpanel" aria-labelledby="tab-trge" data-code="SECT.01" data-name="TOOL / TRIAGE">
       <aside class="side reveal">
@@ -480,7 +487,7 @@
           <a class="btn" href="lab/triage/dashboard.html" target="_blank" rel="noopener">OPEN LAB · 看板快照</a>
         </div>
         <p class="note reveal">真实工单涉及玩家信息，不公开内容，只放汇总数字（那一轮用的是早期版本）。压力测试集是自己写的，故意撒满错别字；准确率只能在带标准答案的仿真集上算。截图都来自测试数据，游戏《回声港》是虚构的；在线看板快照是 512 条仿真工单跑出来的，玩家 ID 等均为生成数据。分诊引擎和界面是分开的，可封装成接口接入客服工单系统或飞书 / 企业微信 / 钉钉。</p>
-        <div class="others"><span>其他工具</span><a href="#eval">EVAL · 制度问答评测</a><a href="#rviw">RVIW · 评价归因</a></div>
+        <div class="others"><span>其他工具</span><a href="#eval">EVAL · 制度问答评测</a><a href="#rviw">RVIW · 评价归因</a><a href="#boxc">BOXC · 外箱验货</a></div>
       </div>
     </div>
     <div class="dossier" id="eval" role="tabpanel" aria-labelledby="tab-eval" data-code="SECT.01" data-name="TOOL / POLICY RAG">
@@ -537,7 +544,7 @@
           <a class="btn" href="lab/rag/index.html" target="_blank" rel="noopener">OPEN LAB · 问答回放</a>
         </div>
         <p class="note reveal">公司“澄川科技”和全部文档都是虚构的。80 道题、语料和改进方案出自同一人，C4 满分可能偏乐观，真实水平要看他人出题的盲测（还没做）。在线演示是静态版：问答页只能回放这 80 题在五档下的真实回答，当前为静态演示；问答后端是独立服务，可封装成接口接入飞书 / 企业微信 / 钉钉机器人。</p>
-        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#rviw">RVIW · 评价归因</a></div>
+        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#rviw">RVIW · 评价归因</a><a href="#boxc">BOXC · 外箱验货</a></div>
       </div>
     </div>
     <div class="dossier" id="rviw" role="tabpanel" aria-labelledby="tab-rviw" data-code="SECT.01" data-name="TOOL / REVIEW INSIGHT">
@@ -592,7 +599,42 @@
           <a class="btn" href="lab/review/index.html" target="_blank" rel="noopener">OPEN LAB · 看板</a>
         </div>
         <p class="note reveal">品牌“栖声”、竞品“澜音”和全部评论都是仿真生成的；仿真集上的分类准确率接近满分，但规则就是对着它的句子库写的，不作数。可信的是手写留出集：第一批 65 条看过错例、按它改过送审规则，只能算开发集；第二批 89 条写完后没再改过，上面的数字来自它（AI 部分跑 3 遍，召回 0.92–0.93）。还漏的：“头梁异响 v2.0→v2.1 好转”差一点没过 99% 门槛，系统给的是“持平”。在线演示是这份仿真数据跑出来的看板快照。分析流程不依赖界面，可封装成定时任务，把三份周报推送到飞书 / 企业微信 / 钉钉群。</p>
-        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#eval">EVAL · 制度问答评测</a></div>
+        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#eval">EVAL · 制度问答评测</a><a href="#boxc">BOXC · 外箱验货</a></div>
+      </div>
+    </div>
+    <div class="dossier" id="boxc" role="tabpanel" aria-labelledby="tab-boxc" data-code="SECT.01" data-name="TOOL / BOX CHECK">
+      <aside class="side reveal">
+        <div class="code-block"><i></i><span>TOOL / APP</span><svg class="emb" aria-hidden="true"><use href="#emb-boxc"/></svg><b>BOXC</b></div>
+        <table class="info">
+          <tr><td>TYPE</td><td>安卓 App 原型 · 附网页演示</td></tr>
+          <tr><td>STACK</td><td>原生 JavaScript · Android WebView · Java</td></tr>
+          <tr><td>DATE</td><td>2026.12</td></tr>
+          <tr><td>STATUS</td><td>0.2 演示版 · 流程可走通，OCR 为模拟</td></tr>
+          <tr><td>BUILT</td><td>与 AI 协作</td></tr>
+        </table>
+      </aside>
+      <div class="body">
+        <h3 class="reveal">箱检 BoxCheck</h3>
+        <div class="en reveal">CARTON LABEL INSPECTION APP</div>
+        <p class="plain reveal">外箱验货不用拿着订单逐字对：拍一张标签，5 项内容和订单并排比对，错的标红、留下记录。目前是流程原型，识别结果为模拟。</p>
+        <p class="reveal">出口货物的外箱标签印错一项，比如装箱数、目的市场或标签版本，整批都可能要换标返工。这个 App 把验货员手上的动作串成一条线：选订单、看标准标签、拍照、逐项核对、记录问题、换标后复验。</p>
+        <p class="reveal">读不清的内容<b>不算通过，也不算错</b>，单独归为“待确认”交给人看；发现异常的订单一直挂着“待复验”，直到复验通过。</p>
+
+        <h4 class="reveal">HOW IT WORKS</h4>
+        <ul class="points reveal">
+          <li class="glass"><b>五项核对</b>订单号、货号、每箱件数、市场、标签版本，订单要求和读取结果左右并排</li>
+          <li class="glass"><b>三种结论</b>通过、待复验、待确认；看不清的字段交给人，不替人下判断</li>
+          <li class="glass"><b>验货记录</b>照片、核对明细、备注和时间存在一起，从记录里可以直接发起复验</li>
+          <li class="glass"><b>离线可用</b>安卓版屏蔽了网络加载，照片和记录只留在手机里；安装包 1.4 MB，支持 Android 8 及以上</li>
+        </ul>
+
+        <h4 class="reveal">SCREENS</h4>
+        <figure class="wide reveal"><img class="shot" src="assets/boxc-screens.png" alt="箱检的三个界面：今日验货、装箱数错误的核对结果、验货记录" loading="lazy"><figcaption class="tag">验货台 · 核对 · 记录</figcaption></figure>
+        <div class="reveal" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px">
+          <a class="btn" href="lab/boxcheck/index.html" target="_blank" rel="noopener">OPEN LAB · 打开试试</a>
+        </div>
+        <p class="note reveal">演示版没有接入真实的 OCR：核对结果由界面上选的情景（装箱数错误、市场和版本错误、全部匹配、货号看不清）生成，和照片内容无关。订单、客户和货号都是虚构的。网页演示里拍的照片和记录只存在你自己的浏览器里，不会上传。</p>
+        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#eval">EVAL · 制度问答评测</a><a href="#rviw">RVIW · 评价归因</a></div>
       </div>
     </div>
     <div class="divider"></div>
@@ -600,7 +642,7 @@
 
   <!-- ======================= 02 MODS 圣宣 ======================= -->
   <section id="mods" data-code="SECT.02" data-name="MODS / SOLEMN LAMENT">
-    <div class="sect-h"><span class="no">02</span><h2>MODS</h2><span class="cn">游戏 mod</span><span class="r">FILE-005</span></div>
+    <div class="sect-h"><span class="no">02</span><h2>MODS</h2><span class="cn">游戏 mod</span><span class="r">FILE-006</span></div>
     <div class="dossier">
       <aside class="side reveal">
         <div class="code-block"><i></i><span>MOD / C#</span><svg class="emb" aria-hidden="true"><use href="#emb-mods"/></svg><b>MODS</b></div>
@@ -641,7 +683,7 @@
 
   <!-- ======================= 03 PXSR 像素排序 ======================= -->
   <section id="pxsr" data-code="SECT.03" data-name="PXSR / PIXEL SORT">
-    <div class="sect-h"><span class="no">03</span><h2>PXSR</h2><span class="cn">视觉实验</span><span class="r">FILE-006</span></div>
+    <div class="sect-h"><span class="no">03</span><h2>PXSR</h2><span class="cn">视觉实验</span><span class="r">FILE-007</span></div>
     <div class="dossier">
       <aside class="side reveal">
         <div class="code-block"><i></i><span>LAB / WEB</span><svg class="emb" aria-hidden="true"><use href="#emb-pxsr"/></svg><b>PXSR</b></div>
@@ -669,7 +711,7 @@
     <div class="hazard"></div>
     <div class="glitch">END</div>
     <footer>
-      <p>本站内容为个人作品。标注“与 Claude 协作”的项目，代码由 AI 辅助编写，方向、取舍和验收由本人完成。</p>
+      <p>本站内容为个人作品。标注“与 Claude 协作”“与 AI 协作”的项目，代码由 AI 辅助编写，方向、取舍和验收由本人完成。</p>
       <div>© 2026 <span data-en>PPITH</span></div>
     </footer>
   </div>
@@ -678,7 +720,7 @@
 <button class="mnav-btn" id="mnavBtn" aria-label="目录" aria-expanded="false" aria-controls="mnav">MENU</button>
 <nav class="mnav" id="mnav" aria-label="目录">
   <a href="#file">FILE<span>档案</span></a><a href="#trge">TRGE<span>工单分诊</span></a><a href="#eval">EVAL<span>制度问答评测</span></a>
-  <a href="#rviw">RVIW<span>评价归因</span></a><a href="#mods">MODS<span>游戏 mod</span></a><a href="#pxsr">PXSR<span>像素排序</span></a>
+  <a href="#rviw">RVIW<span>评价归因</span></a><a href="#boxc">BOXC<span>外箱验货</span></a><a href="#mods">MODS<span>游戏 mod</span></a><a href="#pxsr">PXSR<span>像素排序</span></a>
   <a href="#top" class="top" data-top>↑ TOP<span>回到顶部</span></a>
 </nav>
 
@@ -832,7 +874,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-/* ---------- 工具切换：一次只显示一款；页内链接和网址里的 #trge / #eval / #rviw 会自动切过去 */
+/* ---------- 工具切换：一次只显示一款；页内链接和网址里的 #trge / #eval / #rviw / #boxc 会自动切过去 */
 const toolBar = document.getElementById("toolTabs"), toolTabs = [...toolBar.querySelectorAll(".tab")];
 const isTool = id => toolTabs.some(t => t.dataset.tool === id);
 function pickTool(id) {

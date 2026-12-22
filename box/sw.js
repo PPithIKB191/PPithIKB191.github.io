@@ -1,4 +1,4 @@
-const cacheName='boxcheck-04-r1'
+const cacheName='boxcheck-05-r1'
 self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','192.png','512.png','app.webmanifest'])).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{
@@ -10,3 +10,4 @@ self.onfetch=e=>{
  }).catch(()=>caches.match('./')))
  else e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))
 }
+

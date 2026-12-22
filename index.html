@@ -606,34 +606,33 @@
       <aside class="side reveal">
         <div class="code-block"><i></i><span>TOOL / APP</span><svg class="emb" aria-hidden="true"><use href="#emb-boxc"/></svg><b>BOXC</b></div>
         <table class="info">
-          <tr><td>TYPE</td><td>安卓 App 原型 · 附网页演示</td></tr>
-          <tr><td>STACK</td><td>原生 JavaScript · Android WebView · Java</td></tr>
+          <tr><td>TYPE</td><td>安卓 App · 网页版</td></tr>
+          <tr><td>STACK</td><td>原生 JavaScript · Tesseract · DeepSeek · Android WebView</td></tr>
           <tr><td>DATE</td><td>2026.12</td></tr>
-          <tr><td>STATUS</td><td>0.2 演示版 · 流程可走通，OCR 为模拟</td></tr>
+          <tr><td>STATUS</td><td>0.5 · 已实际使用</td></tr>
           <tr><td>BUILT</td><td>与 ChatGPT 协作</td></tr>
         </table>
       </aside>
       <div class="body">
         <h3 class="reveal">箱检 BoxCheck</h3>
         <div class="en reveal">CARTON LABEL INSPECTION APP</div>
-        <p class="plain reveal">外箱验货不用拿着订单逐字对：拍一张标签，5 项内容和订单并排比对，错的标红、留下记录。目前是流程原型，识别结果为模拟。</p>
-        <p class="reveal">出口货物的外箱标签印错一项，比如装箱数、目的市场或标签版本，整批都可能要换标返工。这个 App 把验货员手上的动作串成一条线：选订单、看标准标签、拍照、逐项核对、记录问题、换标后复验。</p>
-        <p class="reveal">读不清的内容<b>不算通过，也不算错</b>，单独归为“待确认”交给人看；发现异常的订单一直挂着“待复验”，直到复验通过。</p>
+        <p class="plain reveal">外箱验货不用拿着订单逐字对：导入采购订单，拍一张外箱唛头，自动读出订单号、货号和装箱数量，和订单并排比对，对不上的标红。</p>
+        <p class="reveal">出口货物的外箱唛头印错一项，比如每箱件数或总箱数，整批都可能要换标返工。这个 App 把验货员手上的动作串成一条线：导入订单、拍外箱、匹配到对应的那条明细、逐项核对、留下记录、换标后复验。</p>
+        <p class="reveal">读不清或没读到的内容<b>不会自动判为通过</b>，会标成待确认；一张外箱对上多条明细时，由人来选。</p>
 
         <h4 class="reveal">HOW IT WORKS</h4>
         <ul class="points reveal">
-          <li class="glass"><b>五项核对</b>订单号、货号、每箱件数、市场、标签版本，订单要求和读取结果左右并排</li>
-          <li class="glass"><b>三种结论</b>通过、待复验、待确认；看不清的字段交给人，不替人下判断</li>
-          <li class="glass"><b>验货记录</b>照片、核对明细、备注和时间存在一起，从记录里可以直接发起复验</li>
-          <li class="glass"><b>离线可用</b>安卓版屏蔽了网络加载，照片和记录只留在手机里；安装包 1.4 MB，支持 Android 8 及以上</li>
+          <li class="glass"><b>导入订单</b>纸质拍照、PDF、Excel、Word、CSV 都可以，由 DeepSeek 拆成逐条明细，保留原文供核对</li>
+          <li class="glass"><b>两种识别</b>默认在本机离线识别英文印刷体；填入自己的 DeepSeek 密钥后，改用视觉模型读图</li>
+          <li class="glass"><b>逐项核对</b>订单号、货号、总件数、每箱件数、总箱数、箱号；产品描述、收货方、供应商、原产地一并对照</li>
+          <li class="glass"><b>数量验算</b>每箱件数 × 总箱数要等于总件数；数字自相矛盾时，就算标签和订单一致也会报异常</li>
         </ul>
-
         <h4 class="reveal">SCREENS</h4>
-        <figure class="wide reveal"><img class="shot" src="assets/boxc-screens.png" alt="箱检的三个界面：今日验货、装箱数错误的核对结果、验货记录" loading="lazy"><figcaption class="tag">验货台 · 核对 · 记录</figcaption></figure>
+        <figure class="wide reveal"><img class="shot" src="assets/boxc-screens.png" alt="箱检的三个界面：验货台、导入订单后的明细、每箱件数错误的核对结果" loading="lazy"><figcaption class="tag">验货台 · 订单明细 · 核对</figcaption></figure>
         <div class="reveal" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px">
-          <a class="btn" href="lab/boxcheck/index.html" target="_blank" rel="noopener">OPEN LAB · 打开试试</a>
+          <a class="btn" href="box/" target="_blank" rel="noopener">OPEN LAB · 打开试试</a>
         </div>
-        <p class="note reveal">演示版没有接入真实的 OCR：核对结果由界面上选的情景（装箱数错误、市场和版本错误、全部匹配、货号看不清）生成，和照片内容无关。订单、客户和货号都是虚构的。网页演示里拍的照片和记录只存在你自己的浏览器里，不会上传。</p>
+        <p class="note reveal">网页版首次打开要下载约 14 MB 的识别组件，也可以在里面下载安卓安装包（8 MB，Android 8 及以上）。不填密钥时，照片只在本机识别；填了密钥后，订单和外箱照片会发送给 DeepSeek，按各自账户计费。密钥和验货记录只保存在自己的设备上。识别结果需要人工复核。截图里的订单和唛头是虚构样例。</p>
         <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#eval">EVAL · 制度问答评测</a><a href="#rviw">RVIW · 评价归因</a></div>
       </div>
     </div>

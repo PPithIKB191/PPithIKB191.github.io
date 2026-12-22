@@ -18,7 +18,7 @@ const WORKS = [
   { id: "trge", kind: "TOOL", cn: "工单分诊", shot: "assets/triage-stress.jpg", big: "44%", small: "真实工单自动处理" },
   { id: "eval", kind: "TOOL", cn: "制度问答评测", shot: "assets/rag-hard.png", big: "87→100%", small: "80 题准确率，基线到最终" },
   { id: "rviw", kind: "TOOL", cn: "评价归因", shot: "assets/review-overview.png", big: "0.92", small: "留出集召回，规则 + AI" },
-  { id: "boxc", kind: "TOOL", cn: "外箱验货", shot: "assets/boxc-screens.png", big: "5 项", small: "标签逐项核对 · 流程原型" },
+  { id: "boxc", kind: "TOOL", cn: "外箱验货", shot: "assets/boxc-screens.png", big: "6 项", small: "拍外箱 · 对订单 · 验数量" },
   { id: "mods", kind: "MOD", cn: "圣宣", shot: null, big: "C#", small: "《雨中冒险 2》人物 mod" },
   { id: "pxsr", kind: "LAB", cn: "像素排序", shot: "assets/pixelsort.png", big: "1 HTML", small: "浏览器里直接用" },
 ];

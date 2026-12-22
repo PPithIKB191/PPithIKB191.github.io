@@ -270,6 +270,52 @@
     body.dark-bot .mnav-btn { outline: 1px solid #f0ede6; }
     footer { flex-direction: column; align-items: flex-start; }
   }
+
+  /* ============================================================ 3D 首屏（assets/hero3d.js 启动成功才加 .on3d，否则保留人员卡） */
+  #stage, .h3-ui { display: none; }
+  .on3d { position: relative; }
+  .on3d #stage { display: block; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
+  .on3d .h3-ui { display: block; }
+  .on3d .h3-card { display: none; }
+  #gl { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  .on3d .h3-text { pointer-events: none; }
+  .on3d .h3-text > :not(#stage) { position: relative; z-index: 1; }
+  .on3d #stage { pointer-events: auto; }
+  .on3d .h3-text button, .on3d .h3-text a, .on3d #h3panel { pointer-events: auto; }
+  .slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 34px; }
+  .slot { border: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); padding: 10px 13px 9px; font: 700 13px/1 var(--display); letter-spacing: .1em; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+  .slot:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .slot[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: inset 0 -3px 0 var(--green); }
+  .slot:focus-visible, .h3-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .h3-hint { margin: 14px 0 0; font-size: 12px; color: var(--ink-3); }
+  .opened .meta-row, .opened .h3-hint { display: none; }
+  #h3panel { position: relative; max-width: 440px; }
+  .on3d h1 .o { color: var(--bg); -webkit-text-stroke-width: 3px; paint-order: stroke fill; }
+  #h3panel:not(:empty) { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--ink); }
+  #h3panel h3 { margin: 0 40px 8px 0; font: 700 24px/1.25 var(--body); }
+  #h3panel p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: var(--ink-2); }
+  #h3panel .h3-stack { font-size: 12px; color: var(--ink-3); }
+  .h3-x { position: absolute; right: 0; top: 12px; width: 32px; height: 32px; border: 0; background: transparent; color: var(--ink); font: 22px/1 var(--body); cursor: pointer; }
+  .h3-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 16px; }
+  .h3-links .btn { margin: 0; }
+  .h3-lab { font-size: 13px; text-decoration: none; border-bottom: 1px solid var(--line-2); }
+  .h3-lab:hover { border-color: var(--ink); }
+  @media (min-width: 1101px) {
+    .on3d { grid-template-columns: minmax(0, 44%) 1fr; }
+    .on3d #stage { position: absolute; top: 0; bottom: 0; left: calc(-1 * clamp(64px, 9vw, 140px)); right: calc(-1 * clamp(64px, 9vw, 140px)); }
+    .on3d h1 { font-size: clamp(56px, min(7.4vw, 11.6vh), 124px); }
+    .on3d .slots { margin-top: min(34px, 3vh); }
+  }
+  @media (max-width: 1100px) {
+    .on3d { gap: 0; padding-top: 120px; align-content: start; }
+    .on3d .h3-text { display: contents; }
+    .on3d h1 { margin: 14px 0 0; }
+    .on3d .meta-row { display: none; }
+    .on3d h1 .o { -webkit-text-stroke-width: 2px; }
+    .on3d #stage { height: clamp(320px, 47vh, 560px); margin: 0 -22px 0 -30px; }
+    .on3d .slots { margin-top: 8px; gap: 5px; }
+    .slot { padding: 11px 9px 10px; letter-spacing: .04em; }
+  }
 </style>
 </head>
 <body>
@@ -327,14 +373,20 @@
 <main>
   <!-- ======================= 00 人员档案 ======================= -->
   <section class="hero" id="file" data-code="SECT.00" data-name="PERSONNEL FILE">
-    <div class="reveal">
-      <span class="tag g">PERSONAL INFORMATION LOADED</span>
-      <h1><span data-name>PPith</span><span class="o">TERMINAL</span></h1>
+    <div class="h3-text">
+      <div><span class="tag g">PERSONAL INFORMATION LOADED</span>
+      <h1><span data-name>PPith</span><span class="o">TERMINAL</span></h1></div>
+      <div id="stage"><canvas id="gl" aria-hidden="true"></canvas></div>
       <div class="meta-row">
         <div>WORKS<b>05</b></div><div>DEPTS<b>03</b></div><div>STATUS<b style="color:var(--orange)">ACTIVE</b></div>
       </div>
+      <div class="h3-ui">
+        <div class="slots" role="group" aria-label="打开抽屉"><button type="button" class="slot" aria-pressed="false">TRGE</button><button type="button" class="slot" aria-pressed="false">EVAL</button><button type="button" class="slot" aria-pressed="false">RVIW</button><button type="button" class="slot" aria-pressed="false">MODS</button><button type="button" class="slot" aria-pressed="false">PXSR</button></div>
+        <p class="h3-hint">拖动旋转，点抽屉打开</p>
+        <div id="h3panel" aria-live="polite"></div>
+      </div>
     </div>
-    <div class="reveal">
+    <div class="reveal h3-card">
       <div class="card glass">
         <div class="head">
           <div class="tags"><span class="tag">OPERATOR</span><span class="tag hollow" data-name>PPith</span><span class="tag">INDP · 独立</span></div>
@@ -342,7 +394,6 @@
         </div>
         <table class="info">
           <tr><td>FOCUS</td><td>小工具 · 游戏 mod · 视觉实验</td></tr>
-          <tr><td>METHOD</td><td>自己定方向和取舍，和 AI 一起写代码，最后自己验收</td></tr>
           <tr><td>INDEX</td><td>点下面的科室方块，直接跳到对应档案</td></tr>
         </table>
         <div class="depts">
@@ -788,7 +839,9 @@ function pickTool(id) {
   toolTabs.forEach(t => {
     const on = t.dataset.tool === id;
     t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.dataset.tool).hidden = !on;
+    const d = document.getElementById(t.dataset.tool); d.hidden = !on;
+    // 浏览器自己的锚点定位会对准档案本身，留出标签栏的高度，落点就和 openHash 一样
+    if (on) d.style.scrollMarginTop = 110 + d.getBoundingClientRect().top - toolBar.getBoundingClientRect().top + "px";
   });
 }
 const openHash = () => { const id = location.hash.slice(1); if (isTool(id)) { pickTool(id); toolBar.scrollIntoView({ behavior: "instant" }); } };
@@ -806,7 +859,7 @@ document.addEventListener("click", e => {
 });
 addEventListener("hashchange", () => { openHash(); onScroll(); });
 pickTool("trge"); openHash();
-if (document.readyState !== "complete") addEventListener("load", () => { if (scrollY < innerHeight) openHash(); }, { once: true });   // 浏览器自己的锚点定位可能把位置冲掉，载入完再对一次
+if (document.readyState !== "complete") addEventListener("load", openHash, { once: true });   // 3D 首屏会改变版面高度，载入完再对一次
 
 /* ---------- 外框：当前科室、导航高亮、侧轨进度、黑色档案反色 */
 const zones = [...document.querySelectorAll("[data-code]")];
@@ -858,5 +911,6 @@ addEventListener("scroll", onScroll, { passive: true }); addEventListener("resiz
   play();
 })();
 </script>
+<script src="assets/hero3d.js"></script>
 </body>
 </html>

@@ -9,11 +9,11 @@
 <meta property="og:url" content="https://ppithikb191.github.io/">
 <meta property="og:site_name" content="PPith的个人终端">
 <meta property="og:title" content="PPith的个人终端">
-<meta property="og:description" content="个人作品档案：工单分诊、制度问答评测、评价归因、外箱验货四个工程工具，一个游戏 mod，一个视觉小实验；工具和实验可在线打开。">
-<meta property="og:image" content="https://ppithikb191.github.io/assets/og.png">
+<meta property="og:description" content="个人作品档案：工单分诊、制度问答评测、评价归因、外箱验货、尚拙彩绘五个工程工具，一个游戏 mod，一个视觉小实验；工具和实验可在线打开。">
+<meta property="og:image" content="https://ppithikb191.github.io/assets/terminal-07.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PPith TERMINAL：TRGE、EVAL、RVIW、BOXC、MODS、PXSR 六个档案">
+<meta property="og:image:alt" content="PPith TERMINAL：TRGE、EVAL、RVIW、BOXC、STCL、MODS、PXSR 七个档案">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23151515'/%3E%3Cpath d='M16 4.5 A11.5 11.5 0 1 1 7.9 7.9' fill='none' stroke='%23EDEAE3' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23EDEAE3'/%3E%3Ccircle cx='11.6' cy='5.4' r='2' fill='%23A8E61D'/%3E%3C/svg%3E">
 <style>
@@ -202,8 +202,8 @@
   .mnav-btn, .mnav { display: none; }
   .dossier[id] { scroll-margin-top: 110px; }
   .dossier[hidden] { display: none; }
-  /* 工具切换：四款工具共用一个模块，一次只展开一款 */
-  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 44px; scroll-margin-top: 110px; }
+  /* 工具切换：五款工具共用一个模块，一次只展开一款 */
+  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 44px; scroll-margin-top: 110px; }
   .tab { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 14px 18px; border: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); text-align: left; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
   .tab .emb { width: 38px; height: 38px; flex: none; }
   .tab b { display: block; font: 700 24px/1 var(--display); letter-spacing: .04em; }
@@ -240,6 +240,12 @@
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
   /* ============================================================ 窄屏 */
+  @media (min-width: 761px) and (max-width: 1180px) {
+    .tab { padding: 12px 9px; gap: 8px; }
+    .tab .emb { width: 25px; height: 25px; }
+    .tab b { font-size: 19px; }
+    .tab small { font-size: 11px; }
+  }
   @media (max-width: 1100px) {
     .hero { grid-template-columns: 1fr; padding-top: 150px; }
     .dossier { grid-template-columns: minmax(0, 1fr); gap: 26px; }
@@ -257,8 +263,9 @@
     .gallery { grid-template-columns: 1fr; grid-auto-rows: 180px; } .gallery figure:first-child { grid-row: auto; }
     .depts { grid-template-columns: repeat(2, 1fr); }
     .os-bl, .os-br { display: none; }
-    .tabs { grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 30px; }
-    .tab { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 10px; }
+    .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 30px; }
+    .tabs .tab:nth-child(n+4) { grid-column: span 3; }
+    .tab { grid-column: span 2; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 10px; }
     .tab .emb { width: 28px; height: 28px; } .tab b { font-size: 19px; } .tab small { font-size: 11px; }
     .mnav-btn { display: grid; place-items: center; position: fixed; z-index: 60; right: 14px; bottom: 14px; width: 44px; height: 44px; border: 0; background: var(--ink); color: var(--bg); font: 700 9px var(--display); letter-spacing: .16em; cursor: pointer; }
     .mnav-btn::after { content: ""; position: absolute; right: 6px; top: 6px; width: 5px; height: 5px; background: var(--green); }
@@ -315,6 +322,16 @@
     .on3d #stage { height: clamp(320px, 47vh, 560px); margin: 0 -22px 0 -30px; }
     .on3d .slots { margin-top: 8px; gap: 5px; }
     .slot { padding: 11px 9px 10px; letter-spacing: .04em; }
+    .mnav { max-height: calc(100dvh - 84px); overflow-y: auto; }
+  }
+  @media (max-width: 360px) {
+    .tab { padding-inline: 7px; }
+    .viewer .bar span { padding-inline: 5px; }
+    .os-tl .lock small { letter-spacing: .18em; }
+  }
+  @media (max-width: 520px) {
+    .on3d .slots { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 3px; }
+    .slot { padding: 12px 0; font-size: clamp(9px, 2.8vw, 13px); letter-spacing: 0; }
   }
 </style>
 </head>
@@ -343,6 +360,11 @@
       <path d="M24 5L42 14V34L24 43L6 34V14Z"/>
       <path d="M6 14L24 23L42 14M24 23V43"/>
       <path class="emb-a" d="M29.5 28.5L36.5 25V30.5L29.5 34Z"/>
+    </symbol>
+    <symbol id="emb-stcl" viewBox="0 0 48 48">
+      <path d="M6 15V6H15M33 6H42V15M42 33V42H33M15 42H6V33"/>
+      <path class="emb-f" d="M13 13H35V17H17V22H21V26H13ZM27 22H35V35H13V31H31V26H27Z"/>
+      <rect class="emb-a" x="22.5" y="22.5" width="3" height="3"/>
     </symbol>
     <symbol id="emb-mods" viewBox="0 0 48 48">
       <path d="M24 21L7 7L5 27Z"/>
@@ -383,10 +405,10 @@
       <h1><span data-name>PPith</span><span class="o">TERMINAL</span></h1></div>
       <div id="stage"><canvas id="gl" aria-hidden="true"></canvas></div>
       <div class="meta-row">
-        <div>WORKS<b>06</b></div><div>DEPTS<b>03</b></div><div>STATUS<b style="color:var(--orange)">ACTIVE</b></div>
+        <div>WORKS<b>07</b></div><div>DEPTS<b>03</b></div><div>STATUS<b style="color:var(--orange)">ACTIVE</b></div>
       </div>
       <div class="h3-ui">
-        <div class="slots" role="group" aria-label="打开抽屉"><button type="button" class="slot" aria-pressed="false">TRGE</button><button type="button" class="slot" aria-pressed="false">EVAL</button><button type="button" class="slot" aria-pressed="false">RVIW</button><button type="button" class="slot" aria-pressed="false">BOXC</button><button type="button" class="slot" aria-pressed="false">MODS</button><button type="button" class="slot" aria-pressed="false">PXSR</button></div>
+        <div class="slots" role="group" aria-label="打开抽屉"><button type="button" class="slot" aria-pressed="false">TRGE</button><button type="button" class="slot" aria-pressed="false">EVAL</button><button type="button" class="slot" aria-pressed="false">RVIW</button><button type="button" class="slot" aria-pressed="false">BOXC</button><button type="button" class="slot" aria-pressed="false">STCL</button><button type="button" class="slot" aria-pressed="false">MODS</button><button type="button" class="slot" aria-pressed="false">PXSR</button></div>
         <p class="h3-hint">拖动旋转，点抽屉打开</p>
         <div id="h3panel" aria-live="polite"></div>
       </div>
@@ -406,6 +428,7 @@
           <a class="dept" href="#eval"><svg class="emb" aria-hidden="true"><use href="#emb-eval"/></svg><small>TOOL</small><b>EVAL</b></a>
           <a class="dept" href="#rviw"><svg class="emb" aria-hidden="true"><use href="#emb-rviw"/></svg><small>TOOL</small><b>RVIW</b></a>
           <a class="dept" href="#boxc"><svg class="emb" aria-hidden="true"><use href="#emb-boxc"/></svg><small>TOOL</small><b>BOXC</b></a>
+          <a class="dept" href="#stcl"><svg class="emb" aria-hidden="true"><use href="#emb-stcl"/></svg><small>TOOL</small><b>STCL</b></a>
           <a class="dept" href="#mods"><svg class="emb" aria-hidden="true"><use href="#emb-mods"/></svg><small>MOD</small><b>MODS</b></a>
           <a class="dept" href="#pxsr"><svg class="emb" aria-hidden="true"><use href="#emb-pxsr"/></svg><small>LAB</small><b>PXSR</b></a>
         </div>
@@ -414,14 +437,15 @@
     </div>
   </section>
 
-  <!-- ======================= 01 TOOL 工具（分诊台 · 评测台 · 评价归因 · 外箱验货） ======================= -->
+  <!-- ======================= 01 TOOL 工具（分诊台 · 评测台 · 评价归因 · 外箱验货 · 尚拙彩绘） ======================= -->
   <section id="tool" data-code="SECT.01" data-name="TOOL">
-    <div class="sect-h"><span class="no">01</span><h2>TOOL</h2><span class="cn">工具 · 工程</span><span class="r">FILE-002 — 005</span></div>
+    <div class="sect-h"><span class="no">01</span><h2>TOOL</h2><span class="cn">工具 · 工程</span><span class="r">FILE-002 — 006</span></div>
     <div class="tabs" id="toolTabs" role="tablist" aria-label="选择工具">
       <button class="tab" type="button" role="tab" id="tab-trge" data-tool="trge" aria-controls="trge" aria-selected="true"><svg class="emb" aria-hidden="true"><use href="#emb-trge"/></svg><span><b>TRGE</b><small>工单分诊</small></span></button>
       <button class="tab" type="button" role="tab" id="tab-eval" data-tool="eval" aria-controls="eval" aria-selected="false"><svg class="emb" aria-hidden="true"><use href="#emb-eval"/></svg><span><b>EVAL</b><small>制度问答评测</small></span></button>
       <button class="tab" type="button" role="tab" id="tab-rviw" data-tool="rviw" aria-controls="rviw" aria-selected="false"><svg class="emb" aria-hidden="true"><use href="#emb-rviw"/></svg><span><b>RVIW</b><small>评价归因</small></span></button>
       <button class="tab" type="button" role="tab" id="tab-boxc" data-tool="boxc" aria-controls="boxc" aria-selected="false"><svg class="emb" aria-hidden="true"><use href="#emb-boxc"/></svg><span><b>BOXC</b><small>外箱验货</small></span></button>
+      <button class="tab" type="button" role="tab" id="tab-stcl" data-tool="stcl" aria-controls="stcl" aria-selected="false"><svg class="emb" aria-hidden="true"><use href="#emb-stcl"/></svg><span><b>STCL</b><small>尚拙彩绘</small></span></button>
     </div>
     <div class="dossier" id="trge" role="tabpanel" aria-labelledby="tab-trge" data-code="SECT.01" data-name="TOOL / TRIAGE">
       <aside class="side reveal">
@@ -487,7 +511,7 @@
           <a class="btn" href="lab/triage/dashboard.html" target="_blank" rel="noopener">OPEN LAB · 看板快照</a>
         </div>
         <p class="note reveal">真实工单涉及玩家信息，不公开内容，只放汇总数字（那一轮用的是早期版本）。压力测试集是自己写的，故意撒满错别字；准确率只能在带标准答案的仿真集上算。截图都来自测试数据，游戏《回声港》是虚构的；在线看板快照是 512 条仿真工单跑出来的，玩家 ID 等均为生成数据。分诊引擎和界面是分开的，可封装成接口接入客服工单系统或飞书 / 企业微信 / 钉钉。</p>
-        <div class="others"><span>其他工具</span><a href="#eval">EVAL · 制度问答评测</a><a href="#rviw">RVIW · 评价归因</a><a href="#boxc">BOXC · 外箱验货</a></div>
+        <div class="others"><span>其他工具</span><a href="#eval">EVAL · 制度问答评测</a><a href="#rviw">RVIW · 评价归因</a><a href="#boxc">BOXC · 外箱验货</a><a href="#stcl">STCL · 尚拙彩绘</a></div>
       </div>
     </div>
     <div class="dossier" id="eval" role="tabpanel" aria-labelledby="tab-eval" data-code="SECT.01" data-name="TOOL / POLICY RAG">
@@ -544,7 +568,7 @@
           <a class="btn" href="lab/rag/index.html" target="_blank" rel="noopener">OPEN LAB · 问答回放</a>
         </div>
         <p class="note reveal">公司“澄川科技”和全部文档都是虚构的。80 道题、语料和改进方案出自同一人，C4 满分可能偏乐观，真实水平要看他人出题的盲测（还没做）。在线演示是静态版：问答页只能回放这 80 题在五档下的真实回答，当前为静态演示；问答后端是独立服务，可封装成接口接入飞书 / 企业微信 / 钉钉机器人。</p>
-        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#rviw">RVIW · 评价归因</a><a href="#boxc">BOXC · 外箱验货</a></div>
+        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#rviw">RVIW · 评价归因</a><a href="#boxc">BOXC · 外箱验货</a><a href="#stcl">STCL · 尚拙彩绘</a></div>
       </div>
     </div>
     <div class="dossier" id="rviw" role="tabpanel" aria-labelledby="tab-rviw" data-code="SECT.01" data-name="TOOL / REVIEW INSIGHT">
@@ -599,7 +623,7 @@
           <a class="btn" href="lab/review/index.html" target="_blank" rel="noopener">OPEN LAB · 看板</a>
         </div>
         <p class="note reveal">品牌“栖声”、竞品“澜音”和全部评论都是仿真生成的；仿真集上的分类准确率接近满分，但规则就是对着它的句子库写的，不作数。可信的是手写留出集：第一批 65 条看过错例、按它改过送审规则，只能算开发集；第二批 89 条写完后没再改过，上面的数字来自它（AI 部分跑 3 遍，召回 0.92–0.93）。还漏的：“头梁异响 v2.0→v2.1 好转”差一点没过 99% 门槛，系统给的是“持平”。在线演示是这份仿真数据跑出来的看板快照。分析流程不依赖界面，可封装成定时任务，把三份周报推送到飞书 / 企业微信 / 钉钉群。</p>
-        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#eval">EVAL · 制度问答评测</a><a href="#boxc">BOXC · 外箱验货</a></div>
+        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#eval">EVAL · 制度问答评测</a><a href="#boxc">BOXC · 外箱验货</a><a href="#stcl">STCL · 尚拙彩绘</a></div>
       </div>
     </div>
     <div class="dossier" id="boxc" role="tabpanel" aria-labelledby="tab-boxc" data-code="SECT.01" data-name="TOOL / BOX CHECK">
@@ -633,7 +657,38 @@
           <a class="btn" href="box/" target="_blank" rel="noopener">OPEN LAB · 打开试试</a>
         </div>
         <p class="note reveal">网页版首次打开要下载约 14 MB 的识别组件，也可以在里面下载安卓安装包（8 MB，Android 8 及以上）。不填密钥时，照片只在本机识别；填了密钥后，订单和外箱照片会发送给 DeepSeek，按各自账户计费。密钥和验货记录只保存在自己的设备上。识别结果需要人工复核。离线识别实拍照片可能漏读或误读，数字要对照照片确认。截图里的外箱是实拍，品牌标识已打码，订单数据按唛头填写。</p>
-        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#eval">EVAL · 制度问答评测</a><a href="#rviw">RVIW · 评价归因</a></div>
+        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#eval">EVAL · 制度问答评测</a><a href="#rviw">RVIW · 评价归因</a><a href="#stcl">STCL · 尚拙彩绘</a></div>
+      </div>
+    </div>
+    <div class="dossier" id="stcl" role="tabpanel" aria-labelledby="tab-stcl" data-code="SECT.01" data-name="TOOL / STENCIL STUDIO" hidden>
+      <aside class="side reveal">
+        <div class="code-block"><i></i><span>TOOL / FDE</span><svg class="emb" aria-hidden="true"><use href="#emb-stcl"/></svg><b>STCL</b></div>
+        <table class="info">
+          <tr><td>TYPE</td><td>镂空模板定制与制版</td></tr>
+          <tr><td>STACK</td><td>Python · FastAPI · SQLite · JavaScript</td></tr>
+          <tr><td>DATE</td><td>2026.12</td></tr>
+          <tr><td>STATUS</td><td>持续迭代 · 示例订单回放</td></tr>
+          <tr><td>BUILT</td><td>与 Claude、Codex 协作</td></tr>
+        </table>
+      </aside>
+      <div class="body">
+        <h3 class="reveal">尚拙彩绘</h3>
+        <div class="en reveal">STENCIL STUDIO / CUSTOM ORDER &amp; PRODUCTION</div>
+        <p class="plain reveal">一套牛皮纸镂空模板定制系统。客户在手机上说一句话就能看稿、改字、算价，店里按确认的那一版制版。</p>
+        <p class="reveal">比如做一块「春山茶社」的招牌，客户看完第一稿说，字间距拉开一点。四个字没变，总宽却从 120 厘米变成了 137.7 厘米，用纸量和报价也跟着变了。店里怎么知道最后该刻哪一版？</p>
+        <p class="reveal">我把客户确认的稿子、排板图和报价放在同一个订单版本里。<b>客户确认哪一版，制版台就用哪一版的排板。</b>改字、改尺寸或改刻法，都要重新确认。</p>
+        <h4 class="reveal">SCREENS</h4>
+        <figure class="wide reveal"><img class="shot" src="assets/stcl-screens.png" alt="春山茶社示例订单，客户在手机上试字体、调整字距、查看牛皮纸排板图" loading="lazy"><figcaption class="tag">试字体 · 改字距 · 看排板</figcaption></figure>
+        <div class="reveal" style="margin:22px 0 6px"><a class="btn" href="lab/stcl/" target="_blank" rel="noopener">OPEN LAB · 回放一笔订单</a></div>
+        <p class="note reveal">回放用测试订单截取客户页，输入和价格仅作演示。可以逐步查看从出稿到定稿的过程，不会提交订单。</p>
+        <h4 class="reveal">HOW IT WORKS</h4>
+        <ul class="points reveal">
+          <li class="glass"><b>客户改稿</b>发文字或参考图，AI 提取制作要求。每次改动都留一版，客户能回看旧稿、试字体、核对尺寸。</li>
+          <li class="glass"><b>排板算价</b>程序按纸卷宽度安排图文位置，留出裁切边，算出用纸长度。遇到要手工处理的原稿，交给设计师报价。</li>
+          <li class="glass"><b>店员核款</b>客户点了“我已付款”，店里先收到提醒。店员核对到账金额和凭据后，制版台才会接到任务。</li>
+          <li class="glass"><b>制版审核</b>刻空心字时，得给中间那块纸留一条连接，免得它掉下来。制版台处理这些连接，设计师复核放行后才能下载刻绘文件。</li>
+        </ul>
+        <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#eval">EVAL · 制度问答评测</a><a href="#rviw">RVIW · 评价归因</a><a href="#boxc">BOXC · 外箱验货</a></div>
       </div>
     </div>
     <div class="divider"></div>
@@ -641,7 +696,7 @@
 
   <!-- ======================= 02 MODS 圣宣 ======================= -->
   <section id="mods" data-code="SECT.02" data-name="MODS / SOLEMN LAMENT">
-    <div class="sect-h"><span class="no">02</span><h2>MODS</h2><span class="cn">游戏 mod</span><span class="r">FILE-006</span></div>
+    <div class="sect-h"><span class="no">02</span><h2>MODS</h2><span class="cn">游戏 mod</span><span class="r">FILE-007</span></div>
     <div class="dossier">
       <aside class="side reveal">
         <div class="code-block"><i></i><span>MOD / C#</span><svg class="emb" aria-hidden="true"><use href="#emb-mods"/></svg><b>MODS</b></div>
@@ -682,7 +737,7 @@
 
   <!-- ======================= 03 PXSR 像素排序 ======================= -->
   <section id="pxsr" data-code="SECT.03" data-name="PXSR / PIXEL SORT">
-    <div class="sect-h"><span class="no">03</span><h2>PXSR</h2><span class="cn">视觉实验</span><span class="r">FILE-007</span></div>
+    <div class="sect-h"><span class="no">03</span><h2>PXSR</h2><span class="cn">视觉实验</span><span class="r">FILE-008</span></div>
     <div class="dossier">
       <aside class="side reveal">
         <div class="code-block"><i></i><span>LAB / WEB</span><svg class="emb" aria-hidden="true"><use href="#emb-pxsr"/></svg><b>PXSR</b></div>
@@ -719,7 +774,7 @@
 <button class="mnav-btn" id="mnavBtn" aria-label="目录" aria-expanded="false" aria-controls="mnav">MENU</button>
 <nav class="mnav" id="mnav" aria-label="目录">
   <a href="#file">FILE<span>档案</span></a><a href="#trge">TRGE<span>工单分诊</span></a><a href="#eval">EVAL<span>制度问答评测</span></a>
-  <a href="#rviw">RVIW<span>评价归因</span></a><a href="#boxc">BOXC<span>外箱验货</span></a><a href="#mods">MODS<span>游戏 mod</span></a><a href="#pxsr">PXSR<span>像素排序</span></a>
+  <a href="#rviw">RVIW<span>评价归因</span></a><a href="#boxc">BOXC<span>外箱验货</span></a><a href="#stcl">STCL<span>尚拙彩绘</span></a><a href="#mods">MODS<span>游戏 mod</span></a><a href="#pxsr">PXSR<span>像素排序</span></a>
   <a href="#top" class="top" data-top>↑ TOP<span>回到顶部</span></a>
 </nav>
 
@@ -873,7 +928,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-/* ---------- 工具切换：一次只显示一款；页内链接和网址里的 #trge / #eval / #rviw / #boxc 会自动切过去 */
+/* ---------- 工具切换：一次只显示一款；页内链接和网址里的 #trge / #eval / #rviw / #boxc / #stcl 会自动切过去 */
 const toolBar = document.getElementById("toolTabs"), toolTabs = [...toolBar.querySelectorAll(".tab")];
 const isTool = id => toolTabs.some(t => t.dataset.tool === id);
 function pickTool(id) {
@@ -952,6 +1007,6 @@ addEventListener("scroll", onScroll, { passive: true }); addEventListener("resiz
   play();
 })();
 </script>
-<script src="assets/hero3d.js"></script>
+<script src="assets/hero3d.js?v=7"></script>
 </body>
 </html>

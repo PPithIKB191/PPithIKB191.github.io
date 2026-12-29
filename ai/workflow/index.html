@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PPith · AI 工程协作流程｜尚拙彩绘来图改稿</title>
@@ -9,12 +9,23 @@ header,footer,.row{display:flex;justify-content:space-between;align-items:center
 h1{font-size:clamp(31px,5vw,54px);line-height:1.24;letter-spacing:-.04em;margin:12px 0 18px}h2{font-size:23px;line-height:1.45;margin:0 0 15px}h3{font-size:18px;margin:0 0 6px}p{margin:0 0 14px}small,code,.tag{font: bold 13px/1.6 Consolas,monospace;letter-spacing:.02em}.tag{margin-top:30px;color:#994019}mark{background:#a8e61d;padding:0 4px}section{border-top:2px solid;padding:20px 0 12px;margin-top:26px}section h2 span{font:700 16px Consolas;color:#ac3f13;margin-right:13px}
 .lab{background:#161715;color:white;padding:24px;margin:24px 0 10px}.lab small{color:#b5eb46}.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}svg{display:block;width:100%;height:auto;background:#272921;margin:15px 0}button{font:inherit;font-size:14px;font-weight:bold;border:1px solid #888;background:transparent;color:white;cursor:pointer;padding:10px 12px;text-align:left}button[aria-pressed=true],button:hover{background:#a8e61d;color:#151515;border-color:#a8e61d}nav{display:grid;gap:7px;margin:12px 0}output{display:block;color:#eee;font-size:15px;min-height:5.5em}figcaption{font-size:13px;color:#ccc}article{padding:14px 0;border-top:1px solid #bcb8af;display:grid;grid-template-columns:180px 1fr;gap:16px}article p{margin:0}code{display:block;color:#84411f;overflow-wrap:anywhere}aside{border-left:4px solid #e2551b;padding:16px;background:#fff9;margin-top:12px}aside p:last-child{margin:0}details{border-top:1px solid #aaa;padding:12px 0}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0 0}footer{margin-top:20px;border-top:2px solid;border-bottom:none}#bird,#word{transform-box:fill-box;transform-origin:center}
 @media(max-width:740px){body{font-size:15px}.grid,article{grid-template-columns:1fr;gap:6px}.lab{padding:16px}h2{font-size:21px}.row{flex-wrap:wrap;gap:4px}output{min-height:0}header b{font-size:19px}.tag{margin-top:22px}}
+
+#review{scroll-margin-top:18px}
+#review details{padding:18px 0}
+#review summary{font-size:18px;line-height:1.55}
+#review summary::marker{color:#ae4218}
+#review blockquote{margin:16px 0;padding:14px 18px;background:#171815;color:white}
+#review small{display:block;color:#a8e61d;margin-bottom:5px}
+#review p b{margin-right:10px}
+#review .source{font-size:14px;color:#514d46}
+.jump{display:inline-block;font-size:14px;font-weight:bold}
 </style></head>
 <body>
 <header><b>PPith</b><a href="/ai/">← AI Builder 作品集</a></header>
 <div class="tag">STCL　 /　 AI 工程协作流程　 /　 2026.12.29</div>
 <h1>客户只想放大一只鸟，<br>旁边的字会不会跟着变？</h1>
 <p>一张彩绘来稿里，文字和剪影可能在同一个色层。按整层缩放，客户想保留的部分也会变。我给这轮开发提了两个要求：<mark>先在原图上核对尺寸，再选内容</mark>，选定后能分别调整文字和剪影。</p>
+<a class="jump" href="#review">查看三次方案评审与验收 ↓</a>
 <div class="lab">
 <div class="row"><small>REPLAY　/　改稿复验</small><small>本机记录 · 示意重绘</small></div>
 <div class="grid"><div>
@@ -51,6 +62,29 @@ h1{font-size:clamp(31px,5vw,54px);line-height:1.24;letter-spacing:-.04em;margin:
 <details><summary>拆成独立分组后，原稿有没有少内容？</summary><p>把拆出的分组合回去，与完整色层逐像素比较。另有用例检查小块残留、反白字以及嵌在底板里的套色字。</p><code>test_photo_parts.py · test_whole_color_sheet_and_optional_parts_are_pixel_identical</code></details>
 <details><summary>如果识图漏掉了底部小字，能直接报价吗？</summary><p>另一轮验收覆盖了漏项。普通改稿不能清掉待核对问题，旧版本的确认也不能用于新版。只有客户明确接受当前稿，系统才允许继续报价。</p><code>3c66a04 · test_photo_review.py · test_missing_survives_edits_and_direct_price_calls</code></details>
 <aside><h3>测试结果能说明什么？</h3><p>这轮本机记录为后端相关测试 256 项、页面测试 261 项通过。它们验证了给定识图结果后系统的处理方式。没有重新调用模型，因此不能据此推断新图片的识别准确率。</p></aside>
+</section>
+<section id="review">
+<h2><span>04</span>我如何评估 AI 的方案与交付结果</h2>
+<p class="source">2026.12.23　/　根据尚拙彩绘开发对话与后续复验记录整理。</p>
+<details open><summary>字形还原 · 从单张样图提炼通用制作要求</summary>
+<p>客户发来一张带书法字的效果图。系统认出了文字，却提示找不到对应字体。我指出，客户可能用 AI 生成图片，字库里未必有这种字。AI 随即提出单独提取标题中「核心」两个字的笔画。</p>
+<blockquote><small>我的判断</small>客户需要保留原稿中的字形。只处理当前样图中的两个字，无法覆盖后续订单。我要求系统能够提取不同来稿中的特殊字形，即使没有对应的字体文件，也能保留原始笔画并参与排版。</blockquote>
+<p><b>方案调整</b>把文字识别和字形提取分开。需要还原原稿时，直接提取轮廓，排版后交给制版程序。需要重新设计时，仍可选择普通字体。</p>
+<p><b>验证范围</b>当日记录显示，模拟订单把图形传到了本地制版端，带内孔的几何图形也生成了连接筋。复杂背景下的真实字形能否准确提取，仍需用客户样图检验。</p>
+</details>
+<details><summary>模型接入 · 从客户上传图片验证实际调用</summary>
+<p>AI 报告模型接入完成后，我分别检查了管理后台和客户页，发现后台没有显示可用模型，客户页也没有预期的响应。第一次反馈后，AI 查到 7 次保存请求全部失败，先前展示的候选列表也是预设的。修复保存和列表读取后，我又上传了一张图片。</p>
+<blockquote><small>我的复验反馈</small>后台已启用模型，但我在客户页上传图片后，仍未看到模型参与处理的迹象。我提出需要核实图片上传这一环节是否实际调用了模型。</blockquote>
+<p><b>排查结果</b>模型已经启用，后台却没有这次客户请求。AI 排查后确认，文字对话已接入模型，图片上传仍只返回前端预设的提示语。</p>
+<p><b>复验方法</b>AI 补上图片识别接口，用我提交的同一张截图发起真实请求。模型返回了标题、三行正文和图中标注的尺寸。这次验证覆盖了从客户上传到模型返回的路径。</p>
+</details>
+<details><summary>移动端适配 · 减少客户手动框选的操作</summary>
+<p>字形提取接通后，网页允许客户手动框选文字和图案。我考虑到后续要在小程序里接单，提出了一个新的验收条件。</p>
+<blockquote><small>我的产品要求</small>考虑到后续客户会通过小程序提交订单，我要求系统在上传后自动提取文字轮廓和图案，减少客户在手机上逐项框选的操作。</blockquote>
+<p><b>交互设计</b>上传后先由系统提取并分组，客户再核对结果。手动框选留给需要修正的部分。</p>
+<p><b>后续进度</b>12 月 29 日的本机复验记录了三张图的自动分组和单组修改。测试使用历史识图答复，小程序端从上传到制版的完整流程仍待验证。</p>
+</details>
+<a class="jump" href="/ai/workflow/">回到图文分组复验 ↑</a>
 </section>
 <footer><a href="/ai/">← 更多 AI 项目</a><a href="/lab/stcl/">查看三端订单回放 ↗</a></footer>
 <script>

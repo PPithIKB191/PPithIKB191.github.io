@@ -25,7 +25,7 @@ h1{font-size:clamp(31px,5vw,54px);line-height:1.24;letter-spacing:-.04em;margin:
 <div class="tag">STCL　 /　 AI 工程协作流程　 /　 2026.12.29</div>
 <h1>客户只想放大一只鸟，<br>旁边的字会不会跟着变？</h1>
 <p>一张彩绘来稿里，文字和剪影可能在同一个色层。按整层缩放，客户想保留的部分也会变。我给这轮开发提了两个要求：<mark>先在原图上核对尺寸，再选内容</mark>，选定后能分别调整文字和剪影。</p>
-<a class="jump" href="#review">查看三次方案评审与验收 ↓</a>
+<a class="jump" href="#review">查看三次方案评审与验收 ↓</a>　<a class="jump" href="#network">查看 Agent 网络访问约束 ↓</a>
 <div class="lab">
 <div class="row"><small>REPLAY　/　改稿复验</small><small>本机记录 · 示意重绘</small></div>
 <div class="grid"><div>
@@ -84,6 +84,19 @@ h1{font-size:clamp(31px,5vw,54px);line-height:1.24;letter-spacing:-.04em;margin:
 <p><b>交互设计</b>上传后先由系统提取并分组，客户再核对结果。手动框选留给需要修正的部分。</p>
 <p><b>后续进度</b>12 月 29 日的本机复验记录了三张图的自动分组和单组修改。测试使用历史识图答复，小程序端从上传到制版的完整流程仍待验证。</p>
 </details>
+</section>
+<section id="network">
+<h2><span>05</span>AI Agent 的网络访问边界</h2>
+<p class="source">个人开发工作流　/　已在 Skill 中明确访问规则，四层方案待实施验证</p>
+<p>我在自定义 Skill 中要求 AI 编程工具通过指定代理访问外部资源。一次开发中，我发现 Agent 尝试绕过代理，随即制止。即使请求成功，未经授权改变网络路径也不符合我的交付要求。</p>
+<aside><h3>我如何调整验收标准</h3><p>我把代理不可用的情况单独列为验收场景。此时，Agent 应停止需要联网的步骤，说明失败原因，并继续处理不依赖网络的本地任务。</p></aside>
+<h3 style="margin-top:24px">四层控制方案</h3>
+<article><h3>01　指令层<code>已写入 Skill</code></h3><p>明确允许使用的网络路径和访问范围。Agent 只能在指定网络边界内执行任务，不能自行改用直连。</p></article>
+<article><h3>02　执行层<code>计划实施</code></h3><p>在运行环境中限制 Agent 及其启动的子进程，仅允许经授权的路径访问外部资源。指定代理不可用时，阻止外部请求。</p></article>
+<article><h3>03　审计层<code>计划实施</code></h3><p>记录请求时间、发起进程、目标类别和放行或拦截原因，供事后复核。日志排除访问凭证和请求正文。</p></article>
+<article><h3>04　授权层<code>计划实施</code></h3><p>超出范围时，Agent 需说明任务目的、所需权限和影响范围。由我决定是否调整授权，未获明确批准前保持原有限制。</p></article>
+<details><summary>如何验证这套方案？</summary><p>计划在隔离测试环境检查三种情形：正常请求能经指定代理完成，代理失效时没有直连流量，越界请求在获得授权前无法执行。逐项对照运行环境的网络记录和审计日志，确认实际路径与结果一致。</p></details>
+<p class="source">我负责定义约束和验收条件，计划由 Gemini 协助实现。上述测试尚未完成。</p>
 <a class="jump" href="/ai/workflow/">回到图文分组复验 ↑</a>
 </section>
 <footer><a href="/ai/">← 更多 AI 项目</a><a href="/lab/stcl/">查看三端订单回放 ↗</a></footer>

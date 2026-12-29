@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPith · AI Builder｜从客户改稿到生产制版</title>
+<meta name="description" content="我如何拆分 Claude 和 Codex 的任务、制定验收标准，发现模型答对但画布没改对的问题。含四个项目演示。">
+<meta property="og:image" content="https://ppithikb191.github.io/assets/stcl-screens.png">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:0 5vw 44px;background:#edeae3;color:#151515;font:16px/1.75 "Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer{padding:18px 0;border-bottom:2px solid}strong{font:bold 22px Arial;letter-spacing:-1px}strong:before{content:"";display:inline-block;width:13px;height:13px;background:#a8e61d;border:4px solid;margin-right:9px;vertical-align:-2px}header a,footer,.bar,small{font: bold 13px/1.6 Consolas,monospace}h1{font:900 clamp(50px,10vw,106px)/1 Arial;letter-spacing:-.065em;margin:28px 0 14px}h1 i{color:#e2551b}p{margin:8px 0 16px}article{background:#151515;color:white;display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:26px 0;padding:26px;gap:24px}article img{width:100%;display:block}small{color:#a8e61d}h2{font-size:24px;line-height:1.4;margin:10px 0}article p{color:#ddd;font-size:15px}.cta{display:inline-block;background:#a8e61d;color:#111;padding:10px 17px;font-weight:bold}section{margin:36px 0}.bar{border-bottom:2px solid;padding-bottom:10px;font-size:16px}.bar span{font-size:12px}dl{display:grid;grid-template-columns:130px auto;gap:14px;margin:20px 0}dt{font-weight:bold}dd{margin:0}aside{background:#fff9;padding:20px;border-left:4px solid #e2551b}aside p{margin-bottom:4px}summary{cursor:pointer;font-weight:bold;padding:14px 0}details{border-bottom:1px solid #aaa}.row{display:grid;grid-template-columns:1fr 2fr auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid #aaa}.row span{font-size:15px}.row i{font:24px Arial}.row:hover{background:#a8e61d;text-decoration:none}footer{border-top:2px solid;border-bottom:none}footer a{text-decoration:underline}
+@media(max-width:720px){body{font-size:15px}article{grid-template-columns:1fr;padding:18px;gap:16px;margin-top:18px}article img{max-height:200px;object-fit:contain}h2{font-size:21px}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:10px}.row{grid-template-columns:1fr auto;gap:4px}.row span{grid-column:1/3}.row i{grid-area:1/2}section{margin:26px 0}h1{margin-top:20px}}
+</style></head>
+<body>
+<header><strong>PPith</strong><a href="/">全部作品 ↗</a></header>
+<h1>AI Builder<i>.</i></h1>
+<p>我把业务需求拆成开发任务，决定哪些规则必须守住，再用真实操作验收。Claude 负责页面和制版算法，Codex 负责后端和模型调优。下面是我们做的一套彩绘制版系统。</p>
+<article><div><small>01 / STCL　·　项目回放</small><h2>尚拙彩绘<br>客户确认的稿，工厂怎么拿到？</h2>
+<p>客户改稿、确认报价后，后台要把同一份排版交给制版师。跟着一笔订单，看三个端如何衔接。</p>
+<a class="cta" href="/lab/stcl/">查看三端订单回放 ↗</a></div>
+<a href="/lab/stcl/#client"><img src="/assets/stcl-screens.png" alt="尚拙彩绘客户页面，点击进入客户操作回放"></a></article>
+<section><div class="bar">我在开发中做了什么<span>01 / WORKFLOW</span></div>
+<dl><dt>确定验收标准</dt><dd>如果制版时重新排版，成品可能与客户确认稿不一致。我把要求定为：报价、预览和制版共用客户确认的排版，生产端不能再排一次。</dd>
+<dt>安排协作</dt><dd>我向 Claude 描述问题，由它排查原因。涉及后端的任务，我通过交接文档转给 Codex。每条任务写清现象、原因、要改什么、不能动什么，以及怎样算完成。</dd>
+<dt>复核交付</dt><dd>我要求 Codex 留下测试结果和未确认项，Claude 复查改动、跑全量测试并接入页面。涉及价格或客户要求的分歧，由我决定。</dd></dl>
+<aside><b>一次验收中，模型听懂了，画布却只改了一行。</b><p>客户要求同时移动多行文字。模型识别对了指令，程序却只移动最后一行。要发现这个问题，就得逐行比对操作前后的画布。</p>
+<details><summary>展开看单句测试和连续对话的差别</summary><p>在 12 月 26 日的阶段测试中，194 道单句题答对了 187 道。接着测试 11 段连续对话，又发现 7 处问题。前者检查模型如何理解指令，后者还要看程序是否执行、页面状态是否正确。7 处是问题数，一段对话可能出现多个问题。</p></details></aside></section>
+<section><div class="bar">更多可操作的作品<span>02 — 04 / LAB</span></div>
+<a class="row" href="/lab/rag/eval.html"><b>02　制度问答评测台</b><span>用 80 道题对比 5 个版本，其中 17 道专门检查资料不足时能否拒答。</span><i>↗</i></a>
+<a class="row" href="/lab/triage/dashboard.html"><b>03　玩家工单分诊</b><span>按类型与紧急程度分派工单，合并重复投诉。一次测试中，100 份工单自动处理了 44 份，其余交给人工。</span><i>↗</i></a>
+<a class="row" href="/lab/review/index.html"><b>04　跨平台评价分析</b><span>从好评里找出物流慢、包装破损等问题，为品控、客服和营销分别生成周报。</span><i>↗</i></a></section>
+<section><div class="bar">工作与教育经历<span>PROFILE</span></div>
+<details><summary>上海散爆信息技术有限公司 · 游戏社区运营</summary>2023.09 — 2026.04<p>整理 TapTap、B 站和 Discord 的玩家反馈，协调产品、策划和客服跟进，结合留存与互动数据调整内容和活动。</p></details>
+<details><summary>上海碧汉网络科技有限公司 · 社区运营</summary>2022.09 — 2023.04<p>向开发团队反馈社区需求，跟进处理结果并同步给玩家，追踪活动指标和投入回报。</p></details>
+<p>云南大学 · 环境设计及其理论（自考本科）<br>英语六级　/　日语 N2　/　计算机二级</p></section>
+<footer>PPith　/　全职远程<a href="/">浏览完整作品集 ↗</a></footer>
+</body></html>

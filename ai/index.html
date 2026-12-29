@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PPith · AI Builder｜从客户改稿到生产制版</title>
@@ -7,6 +7,14 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:0 5vw 44px;background:#edeae3;color:#151515;font:16px/1.75 "Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer{padding:18px 0;border-bottom:2px solid}strong{font:bold 22px Arial;letter-spacing:-1px}strong:before{content:"";display:inline-block;width:13px;height:13px;background:#a8e61d;border:4px solid;margin-right:9px;vertical-align:-2px}header a,footer,.bar,small{font: bold 13px/1.6 Consolas,monospace}h1{font:900 clamp(50px,10vw,106px)/1 Arial;letter-spacing:-.065em;margin:28px 0 14px}h1 i{color:#e2551b}p{margin:8px 0 16px}article{background:#151515;color:white;display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:26px 0;padding:26px;gap:24px}article img{width:100%;display:block}small{color:#a8e61d}h2{font-size:24px;line-height:1.4;margin:10px 0}article p{color:#ddd;font-size:15px}.cta{display:inline-block;background:#a8e61d;color:#111;padding:10px 17px;font-weight:bold}section{margin:36px 0}.bar{border-bottom:2px solid;padding-bottom:10px;font-size:16px}.bar span{font-size:12px}dl{display:grid;grid-template-columns:130px auto;gap:14px;margin:20px 0}dt{font-weight:bold}dd{margin:0}aside{background:#fff9;padding:20px;border-left:4px solid #e2551b}aside p{margin-bottom:4px}summary{cursor:pointer;font-weight:bold;padding:14px 0}details{border-bottom:1px solid #aaa}.row{display:grid;grid-template-columns:1fr 2fr auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid #aaa}.row span{font-size:15px}.row i{font:24px Arial}.row:hover{background:#a8e61d;text-decoration:none}footer{border-top:2px solid;border-bottom:none}footer a{text-decoration:underline}
 @media(max-width:720px){body{font-size:15px}article{grid-template-columns:1fr;padding:18px;gap:16px;margin-top:18px}article img{max-height:200px;object-fit:contain}h2{font-size:21px}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:10px}.row{grid-template-columns:1fr auto;gap:4px}.row span{grid-column:1/3}.row i{grid-area:1/2}section{margin:26px 0}h1{margin-top:20px}}
+
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+figure{margin:0}figcaption{font-size:14px;margin-top:8px}
+.shots img{display:block;width:100%;height:auto;border:1px solid #15151544;cursor:zoom-in}
+.shots img:hover{border-color:#e2551b}
+.shots .bar{padding-bottom:7px;margin-bottom:10px}
+.shots .bar a{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){.shots{grid-template-columns:1fr;gap:24px}}
 </style></head>
 <body>
 <header><strong>PPith</strong><a href="/">全部作品 ↗</a></header>
@@ -16,6 +24,14 @@
 <p>客户改稿、确认报价后，后台要把同一份排版交给制版师。跟着一笔订单，看三个端如何衔接。</p>
 <a class="cta" href="/lab/stcl/">查看三端订单回放 ↗</a></div>
 <a href="/lab/stcl/#client"><img src="/assets/stcl-screens.png" alt="尚拙彩绘客户页面，点击进入客户操作回放"></a></article>
+<div class="shots">
+<figure><div class="bar">管理后台<a href="/lab/stcl/#admin">看后台回放 ↗</a></div>
+<a href="/lab/stcl/dashboard.png" target="_blank" rel="noopener"><img src="/lab/stcl/dashboard.png" width="1360" height="900" alt="管理后台订单概览，点击查看原图"></a>
+<figcaption>从订单列表跟进付款核验和生产进度。点击图片可查看原图。</figcaption></figure>
+<figure><div class="bar">制版台<a href="/lab/stcl/#studio">看制版回放 ↗</a></div>
+<a href="/lab/stcl/plate.png" target="_blank" rel="noopener"><img src="/lab/stcl/plate.png" width="1360" height="900" alt="制版台的春山茶社镂空字断筋检查，点击查看原图"></a>
+<figcaption>检查「春山茶社」四个字的切块和连接筋。点击图片可查看原图。</figcaption></figure>
+</div>
 <section><div class="bar">我在开发中做了什么<span>01 / WORKFLOW</span></div>
 <dl><dt>确定验收标准</dt><dd>如果制版时重新排版，成品可能与客户确认稿不一致。我把要求定为：报价、预览和制版共用客户确认的排版，生产端不能再排一次。</dd>
 <dt>安排协作</dt><dd>我向 Claude 描述问题，由它排查原因。涉及后端的任务，我通过交接文档转给 Codex。每条任务写清现象、原因、要改什么、不能动什么，以及怎样算完成。</dd>

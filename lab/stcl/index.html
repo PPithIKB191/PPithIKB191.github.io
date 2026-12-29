@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>尚拙彩绘 / 订单回放 · PPith TERMINAL</title>
+<title>尚拙彩绘 / 客户页 · 管理后台 · 制版台 · PPith TERMINAL</title>
 <style>
 :root{--paper:#EDEAE3;--ink:#151515;--line:#15151538;--green:#A8E61D;--orange:#E2551B;--display:Bahnschrift,"DIN Alternate","Arial Narrow","Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -23,13 +23,25 @@ main{max-width:1150px;margin:auto;min-height:calc(100svh - 125px);display:grid;g
 .label:before{content:"";display:inline-block;width:7px;height:7px;background:var(--green);margin-right:9px}
 h1{margin:18px 0 8px;font-size:clamp(36px,4vw,64px);line-height:1.1;letter-spacing:-.04em}
 .title{font:12px var(--display);letter-spacing:.23em;color:#6c665f}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:32px 0}
+.roles,nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.roles{margin:26px 0 12px;gap:0;border-bottom:1px solid var(--ink)}
+.roles a{text-align:center;font-weight:700;font-size:14px;padding:10px 0;border-bottom:3px solid transparent}
+.roles a:hover{border-color:var(--ink)}
+.roles a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--green)}
+nav{margin:0 0 24px}
+nav[hidden]{display:none}
+nav.admin{grid-template-columns:repeat(2,minmax(0,1fr))}
+main.wide{max-width:1660px;grid-template-columns:minmax(334px, .85fr) minmax(0, 2fr);gap:3.4vw;padding-inline:4vw}
+main.wide figure a{width:100%}
+main.wide figure{padding:14px}
+main.wide img{max-height:76svh;object-fit:contain}
+section,figure{min-width:0}
 nav button{padding:10px;font-size:13px;text-align:left;white-space:nowrap}
 nav span{font:700 14px var(--display);margin-right:9px;color:#756e66}
 nav button[aria-pressed=true],.next{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 nav button[aria-pressed=true]{box-shadow:inset 0 -3px var(--green)}
 nav button[aria-pressed=true] span{color:var(--green)}
-article{min-height:146px}
+article{min-height:158px;padding-bottom:18px}
 h2{font-size:22px;margin:0;line-height:1.5}
 h2::before{content:"";display:inline-block;width:8px;height:8px;background:var(--orange);margin:0 10px 4px 0}
 p{margin:12px 0 0;color:#4a4741}
@@ -42,17 +54,19 @@ figure{margin:0;display:grid;place-items:center;position:relative;background:lin
 figure a{display:block;width:min(100%,34vh,354px);cursor:zoom-in;border:0}
 img{display:block;width:100%;height:auto;box-shadow:0 12px 32px #30231522}
 figcaption{font:11px var(--display);letter-spacing:.15em;color:#655f58;margin-top:16px}
+@media(max-width:1050px){main.wide{grid-template-columns:minmax(285px, .85fr) minmax(0,1.5fr);gap:2.5vw;padding-inline:3vw}main.wide figure{padding:8px}article{min-height:188px}}
 @media(max-width:900px){main{gap:4vw;padding:24px 4vw}nav button{padding:8px 5px}nav span{margin-right:4px}}
 @media(max-width:720px){
  header{padding:12px 0;font-size:11px}header strong{font-size:14px}
- main{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-height:0;padding:16px 5vw}
+ main,main.wide{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-height:0;padding:16px 5vw}
  section{display:contents}.label,.title,footer{display:none}h1{margin:0;font-size:27px}
+ .roles{margin:0}.roles a{padding:6px 0;font-size:13px}
  nav{margin:0;gap:4px}nav button{text-align:center;padding:7px 0}
  figure{order:2;padding:10px}figure a{width:min(100%,max(215px,25svh),295px)}
  figcaption{font-size:10px;margin-top:10px}
- article{order:1;min-height:103px}h2{font-size:18px}p{font-size:13px;margin-top:5px}
+ article{order:1;min-height:102px;padding:0}h2{font-size:18px}p{font-size:13px;margin-top:5px}
  .row{order:3;justify-content:center;position:sticky;bottom:0;background:var(--paper);padding:8px 0;border-top:1px solid var(--line)}
- .row button{flex:1}.note{order:4;margin:0}
+ .row button{flex:1}main.wide img{max-height:none}.note{order:4;margin:0}
 }
 </style>
 </head>
@@ -63,10 +77,13 @@ figcaption{font:11px var(--display);letter-spacing:.15em;color:#655f58;margin-to
 <div class="label">STCL / ORDER REPLAY</div>
 <h1>尚拙彩绘</h1>
 <div class="title">STENCIL STUDIO</div>
-<nav aria-label="回放步骤"></nav>
+<div class="roles" role="navigation" aria-label="切换回放视角">
+<a href="#client">客户页</a><a href="#admin">管理后台</a><a href="#studio">制版台</a>
+</div>
+<div class="steps"></div>
 <article aria-live="polite" aria-atomic="true"><h2></h2><p></p></article>
 <div class="row"><button id="prev" type="button">← 上一步</button><button class="next" type="button">下一步 →</button></div>
-<p class="note">客户页截图回放，点击可放大。示例订单使用模拟对话和测试价格，无法下单付款。</p>
+<p class="note">同一笔测试单的截图回放，点击图片可看原图。对话、金额与收款记录仅供演示，不连接生产系统。</p>
 </section>
 <figure><a target="_blank" rel="noopener" aria-label="在新窗口打开原图"><img width="786" height="1648" alt=""></a><figcaption></figcaption></figure>
 </main>
@@ -78,29 +95,74 @@ const steps = [
  ["revise","改稿","“字间距拉开一点”","字高仍是 28 厘米，整行从 120 厘米拉到了 137.7 厘米。第二版保留了改动记录，客户可以回到第一版比较。"],
  ["quote","算价","为什么四个字没变，价格却变了？","字距变宽后，纸卷要多走一段。系统按新排板重新计算用纸量，示例单价从 10.92 元变成 12.30 元。"],
  ["sheet","排板","看清这一版怎么刻","展开排板图，红色是要刻的字，灰色是纸边。把图和尺寸放在报价旁边，客户确认前就能逐项核对。"],
- ["order","定稿","把第二版加入订单","确认后的尺寸、排板和价格跟着同一版稿子走。店员核款后才开始制版，设计师审核放行后才能下载生产文件。"]
+ ["order","定稿","把第二版加入订单","确认后的尺寸、排板和价格跟着同一版稿子走。店员核款后才开始制版，设计师审核放行后才能下载生产文件。"],
+ ["dashboard","查账","客户说付了，后台为什么还是 0？","「春山茶社」旁边多了一条橙色提醒，待查账 1 笔，已付款 0 笔。客户点了“我已付款”，接下来要由店员查收款记录。"],
+ ["verify","核款","把 12.30 元对到这张单上","店员核对订单号和到账金额，再填写操作人、实收金额和收款凭据编号。这次用 DEMO-001 模拟一笔已核实的收款。"],
+ ["paid","下发","核款后，制版台才接到任务","待核款从 1 变成 0，已付款从 0 变成 1。右侧多了一个待领取的制版任务，带着客户确认的第二版稿件和排板。"],
+ ["stats","统计","这笔钱算在哪一天？","到账按店员核款的日期统计。这张测试单计入 12.30 元，另有 2 笔 AI 调用缺少计价信息，后台把这部分成本标成了待核对。"],
+ ["plate","制版","四个字，要刻出 49 个切块","白色的部分会被刻掉，牛皮色的部分留下。制版台沿用第二版的排板，生成 49 个切块，留出 44 条纸筋。下一步放大看「春」字。"],
+ ["detail","断筋","「春」字里面的纸怎么留住？","看下半部的「日」。笔画要是全部刻穿，中间两块纸就会掉下来。橙色标出原笔画里刻意留下的纸筋，制版师可以逐条调整。"],
+ ["submit","送审","把这一版刻稿锁住","制版师逐项核对字形、尺寸、内芯和断筋，再提交审核。送审后这版就锁定了，设计师看到的刻稿和后面出文件用的是同一版。"],
+ ["review","叠图","设计师把两张稿叠起来看","红字是客户确认的字形，底下是实际要刻的图。设计师逐字比对位置和留筋，发现偏差就写明原因驳回。这笔测试单核对后放行。"],
+ ["export","出图","放行后才出现“出文件”","制版台收到放行结果，右上角才出现“出文件”。这次在测试环境导出了 PLT 刻绘文件。实际生产还需要操作员导入设备、试切。"],
+ ["released","回查","已经放行，为什么还在未交付里？","回到订单后台，同一个任务已经过审。这时店员能看到放行记录，交付还没发生。要等真正交付给客户，才点“确认已交付”。"]
 ];
-const $=s=>document.querySelector(s), buttons=steps.map((s,i)=>{
+const $=s=>document.querySelector(s);
+const roles=[...document.querySelectorAll(".roles a")];
+const groups=["client","admin","studio"];
+const first=[0,6,10];
+const numbers=n=>String(n).padStart(2,"0");
+const groupOf=i=>i<first[1]?0:i<first[2]?1:2;
+const views=roles.map((link,g)=>{
+ const nav=document.createElement("nav");
+ nav.className=groups[g];nav.setAttribute("aria-label",link.textContent+"回放步骤");
+ $(".steps").append(nav);return nav;
+});
+const buttons=steps.map((s,i)=>{
  const b=document.createElement("button"),n=document.createElement("span");
- n.textContent="0"+(i+1);b.append(n,s[1]);b.onclick=()=>show(i);$("nav").append(b);return b;
+ n.textContent=numbers(i+1);b.append(n,s[1]);b.onclick=()=>show(i);
+ views[groupOf(i)].append(b);return b;
 });
 let current=0;
-function show(i){
+function show(i,update=true){
  current=i;
- const [file,name,title,text]=steps[i];
+ const [file,name,title,text]=steps[i],g=groupOf(i);
+ const key=i===first[g]?groups[g]:file;
+ if(update && location.hash!=="#"+key)history.replaceState(null,"","#"+key);
+ roles.forEach((a,j)=>{
+   if(j===g)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+   views[j].hidden=j!==g;
+ });
+ $("main").classList.toggle("wide",g!==0);
  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
  $("h2").textContent=title;$("article p").textContent=text;
- $("figure a").href=$("img").src=file+".png";$("img").alt="春山茶社 / "+name+"界面";
- $("figcaption").textContent="CLIENT VIEW   /   0"+(i+1)+" OF 0"+steps.length;
- $("#prev").disabled=i===0;$(".next").textContent=i===steps.length-1?"从头回放 ↺":"下一步 →";
+ const img=$("img"),role=file==="review"?"设计师工作台":file==="released"?"管理后台":roles[g].textContent;
+ img.width=g?1360:786;img.height=g?(file==="review"?1030:900):1648;
+ img.alt="春山茶社 / "+role+" · "+name+"界面";
+ $("figure a").href=img.src=file+".png";
+ const view=file==="review"?"DESIGN REVIEW":file==="released"?"ORDER CONTROL":["CLIENT VIEW","ORDER CONTROL","STENCIL STUDIO"][g];
+ $("figcaption").textContent=view+"   /   "+numbers(i+1)+" OF "+steps.length;
+ $("#prev").disabled=i===0;
+ $(".next").textContent=i===steps.length-1?"从头回放 ↺":i===5?"看后台 →":i===9?"去制版 →":"下一步 →";
 }
-$("#prev").onclick=()=>show(Math.max(0,current-1));$(".next").onclick=()=>show((current+1)%steps.length);
+function fromHash(){
+ const key=location.hash.slice(1),g=groups.indexOf(key);
+ show(g>=0?first[g]:Math.max(0,steps.findIndex(s=>s[0]===key)),false);
+}
+$("#prev").onclick=()=>show(Math.max(0,current-1));
+$(".next").onclick=()=>show((current+1)%steps.length);
 document.addEventListener("keydown",e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||!["ArrowLeft","ArrowRight"].includes(e.key))return;
- e.preventDefault();show((current+(e.key==="ArrowRight"?1:-1)+steps.length)%steps.length);
+ e.preventDefault();const delta=e.key==="ArrowRight"?1:-1;
+ if(e.target.closest(".roles")){
+   const g=(roles.indexOf(e.target)+delta+roles.length)%roles.length;
+   show(first[g]);roles[g].focus();return;
+ }
+ show((current+delta+steps.length)%steps.length);
  if(e.target.closest("nav"))buttons[current].focus();
 });
-show(0);
+addEventListener("hashchange",fromHash);
+fromHash();
 </script>
 </body>
 </html>

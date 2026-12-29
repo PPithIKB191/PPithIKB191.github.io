@@ -193,6 +193,14 @@
   .btn { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; background: var(--ink); color: var(--bg); padding: 12px 20px; font: 700 12px var(--display); letter-spacing: .22em; margin-top: 20px; transition: background .2s; }
   .btn::after { content: "→"; font-family: var(--body); }
   .btn:hover { background: #000; box-shadow: inset 0 -3px 0 var(--green); }
+  #stcl .shot { height: auto; }
+  #stcl figure.wide, #stcl nav.others { margin-bottom: 16px; }
+  #stcl nav.others { margin-top: 16px; }
+  @media (max-width: 560px) {
+    #stcl nav.others { gap: 8px; justify-content: space-between; }
+    #stcl nav.others span { display: none; }
+    #stcl nav.others a { font-size: 12px; white-space: nowrap; }
+  }
   figure.wide { margin: 18px 0 0; max-width: 980px; position: relative; }
   figure.wide figcaption { position: absolute; left: 0; bottom: 0; }
   .shot { width: 100%; max-width: min(100%, 980px); border: 1px solid var(--line); cursor: zoom-in; }
@@ -674,19 +682,28 @@
       <div class="body">
         <h3 class="reveal">尚拙彩绘</h3>
         <div class="en reveal">STENCIL STUDIO / CUSTOM ORDER &amp; PRODUCTION</div>
-        <p class="plain reveal">一套牛皮纸镂空模板定制系统。客户在手机上说一句话就能看稿、改字、算价，店里按确认的那一版制版。</p>
-        <p class="reveal">比如做一块「春山茶社」的招牌，客户看完第一稿说，字间距拉开一点。四个字没变，总宽却从 120 厘米变成了 137.7 厘米，用纸量和报价也跟着变了。店里怎么知道最后该刻哪一版？</p>
-        <p class="reveal">我把客户确认的稿子、排板图和报价放在同一个订单版本里。<b>客户确认哪一版，制版台就用哪一版的排板。</b>改字、改尺寸或改刻法，都要重新确认。</p>
-        <h4 class="reveal">SCREENS</h4>
-        <figure class="wide reveal"><img class="shot" src="assets/stcl-screens.png" alt="春山茶社示例订单，客户在手机上试字体、调整字距、查看牛皮纸排板图" loading="lazy"><figcaption class="tag">试字体 · 改字距 · 看排板</figcaption></figure>
-        <div class="reveal" style="margin:22px 0 6px"><a class="btn" href="lab/stcl/" target="_blank" rel="noopener">OPEN LAB · 回放一笔订单</a></div>
-        <p class="note reveal">回放用测试订单截取客户页，输入和价格仅作演示。可以逐步查看从出稿到定稿的过程，不会提交订单。</p>
-        <h4 class="reveal">HOW IT WORKS</h4>
+        <p class="plain reveal">牛皮纸镂空模板定制系统。客户用手机改稿，店员在后台核款，制版师按确认稿留筋，设计师审核后放行。</p>
+        <p class="reveal">「春山茶社」的招牌，客户只说了一句“字间距拉开一点”。四个字没变，整行却从 120 厘米变成 137.7 厘米，用纸量和报价也变了。店里怎么知道最后该刻哪一版？</p>
+        <p class="reveal">我把确认稿、排板图和报价一起存进订单。<b>客户确认第二版，制版台就直接用第二版的排板。</b>这样到车间时，字距不会被重新排过，纸边也不会多算一次。</p>
+        <div class="reveal" style="margin:22px 0 6px"><a class="btn" href="lab/stcl/" target="_blank" rel="noopener">OPEN LAB · 三端回放</a></div>
+        <nav class="others reveal" aria-label="选择订单回放起点"><span>从这里看</span><a href="lab/stcl/#client">01 · 客户页</a><a href="lab/stcl/#admin">02 · 管理后台</a><a href="lab/stcl/#studio">03 · 制版台</a></nav>
+        <p class="note reveal">同一笔测试订单的界面回放。对话、价格和收款记录均为演示数据，点击图片可放大。</p>
+        <h4 class="reveal">01 / CLIENT</h4>
+        <figure class="wide reveal"><img class="shot" src="assets/stcl-screens.png" width="1470" height="880" alt="客户在手机上试字体、调整春山茶社的字距、查看排板图" loading="lazy"><figcaption class="tag">客户页 · 试字与定稿</figcaption></figure>
+        <p class="reveal">AI 从客户的话里提取改稿要求，排板程序据此重算用纸量。字高仍是 28 厘米，拉开字距后，纸卷要多走一段。报价从 10.92 元变成 12.30 元，客户可以对照两版再定稿。</p>
+        <h4 class="reveal">02 / ORDER CONTROL</h4>
+        <figure class="wide reveal"><img class="shot" src="lab/stcl/dashboard.png" width="1360" height="900" alt="订单后台显示春山茶社第二版待核款，客户已报付款，已付款仍为零" loading="lazy"><figcaption class="tag">管理后台 · 待核款</figcaption></figure>
+        <p class="reveal"><b>“我已付款”只给店员发一条查账提醒。</b>店员核对收款记录，填入实收金额和凭据编号，确认后后台才把订单计入到账，并下发制版任务。</p>
+        <h4 class="reveal">03 / STENCIL STUDIO</h4>
+        <figure class="wide reveal"><img class="shot" src="lab/stcl/plate.png" width="1360" height="900" alt="制版台展示春山茶社四个镂空字，共 49 个切块、44 条筋" loading="lazy"><figcaption class="tag">制版台 · 断筋与检查</figcaption></figure>
+        <p class="reveal">看「春」字下面的「日」。如果把笔画全部刻空，里面两块纸就掉了。制版时要留几条细细的纸筋，把它们连回整张纸。设计师把刻稿叠在客户确认稿上，检查留筋的位置和字形。</p>
+        <div class="others reveal"><span>放大看细节</span><a href="lab/stcl/#detail">「春」字断筋</a><a href="lab/stcl/#review">叠图审核</a><a href="lab/stcl/#export">放行出文件</a></div>
+        <h4 class="reveal">BACKEND / 订单与生产</h4>
         <ul class="points reveal">
-          <li class="glass"><b>客户改稿</b>发文字或参考图，AI 提取制作要求。每次改动都留一版，客户能回看旧稿、试字体、核对尺寸。</li>
-          <li class="glass"><b>排板算价</b>程序按纸卷宽度安排图文位置，留出裁切边，算出用纸长度。遇到要手工处理的原稿，交给设计师报价。</li>
-          <li class="glass"><b>店员核款</b>客户点了“我已付款”，店里先收到提醒。店员核对到账金额和凭据后，制版台才会接到任务。</li>
-          <li class="glass"><b>制版审核</b>刻空心字时，得给中间那块纸留一条连接，免得它掉下来。制版台处理这些连接，设计师复核放行后才能下载刻绘文件。</li>
+          <li class="glass"><b>核款与下发</b>实收和应收差一分钱，后端也会拦下。重复提交同一笔核款，只返回原任务，避免重复制版。</li>
+          <li class="glass"><b>经营统计</b>按实际核款时间统计到账。AI 调用缺少计价信息时，单独标出待核对的笔数。</li>
+          <li class="glass"><b>审核放行</b>送审后锁定这一版刻稿。只有设计师放行的版本才能导出刻绘文件，改版要重新送审。</li>
+          <li class="glass"><b>交付记录</b>放行结果同步回订单后台。店员等实际交付后再确认，订单才从未交付列表移出。</li>
         </ul>
         <div class="others"><span>其他工具</span><a href="#trge">TRGE · 工单分诊</a><a href="#eval">EVAL · 制度问答评测</a><a href="#rviw">RVIW · 评价归因</a><a href="#boxc">BOXC · 外箱验货</a></div>
       </div>
@@ -1007,6 +1024,6 @@ addEventListener("scroll", onScroll, { passive: true }); addEventListener("resiz
   play();
 })();
 </script>
-<script src="assets/hero3d.js?v=7"></script>
+<script src="assets/hero3d.js?v=8"></script>
 </body>
 </html>

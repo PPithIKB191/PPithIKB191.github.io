@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPith · AI 工程协作流程｜尚拙彩绘来图改稿</title>
+<meta name="description" content="从一次客户来图需求，看我如何确定确认顺序、安排 Claude 与 Codex 分工，并用开发记录和测试检验交付。">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1030px;padding:0 5vw 50px;background:#edeae3;color:#151515;font:16px/1.8 "Microsoft YaHei",sans-serif}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}header,footer{padding:18px 0;border-bottom:2px solid;font:bold 14px Arial}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-color:#e2551b}header b{font:900 22px Arial;letter-spacing:-1px}header b:before{content:"";display:inline-block;width:13px;height:13px;background:#a8e61d;border:4px solid;margin-right:9px;vertical-align:-2px}
+h1{font-size:clamp(31px,5vw,54px);line-height:1.24;letter-spacing:-.04em;margin:12px 0 18px}h2{font-size:23px;line-height:1.45;margin:0 0 15px}h3{font-size:18px;margin:0 0 6px}p{margin:0 0 14px}small,code,.tag{font: bold 13px/1.6 Consolas,monospace;letter-spacing:.02em}.tag{margin-top:30px;color:#994019}mark{background:#a8e61d;padding:0 4px}section{border-top:2px solid;padding:20px 0 12px;margin-top:26px}section h2 span{font:700 16px Consolas;color:#ac3f13;margin-right:13px}
+.lab{background:#161715;color:white;padding:24px;margin:24px 0 10px}.lab small{color:#b5eb46}.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}svg{display:block;width:100%;height:auto;background:#272921;margin:15px 0}button{font:inherit;font-size:14px;font-weight:bold;border:1px solid #888;background:transparent;color:white;cursor:pointer;padding:10px 12px;text-align:left}button[aria-pressed=true],button:hover{background:#a8e61d;color:#151515;border-color:#a8e61d}nav{display:grid;gap:7px;margin:12px 0}output{display:block;color:#eee;font-size:15px;min-height:5.5em}figcaption{font-size:13px;color:#ccc}article{padding:14px 0;border-top:1px solid #bcb8af;display:grid;grid-template-columns:180px 1fr;gap:16px}article p{margin:0}code{display:block;color:#84411f;overflow-wrap:anywhere}aside{border-left:4px solid #e2551b;padding:16px;background:#fff9;margin-top:12px}aside p:last-child{margin:0}details{border-top:1px solid #aaa;padding:12px 0}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0 0}footer{margin-top:20px;border-top:2px solid;border-bottom:none}#bird,#word{transform-box:fill-box;transform-origin:center}
+@media(max-width:740px){body{font-size:15px}.grid,article{grid-template-columns:1fr;gap:6px}.lab{padding:16px}h2{font-size:21px}.row{flex-wrap:wrap;gap:4px}output{min-height:0}header b{font-size:19px}.tag{margin-top:22px}}
+</style></head>
+<body>
+<header><b>PPith</b><a href="/ai/">← AI Builder 作品集</a></header>
+<div class="tag">STCL　 /　 AI 工程协作流程　 /　 2026.12.29</div>
+<h1>客户只想放大一只鸟，<br>旁边的字会不会跟着变？</h1>
+<p>一张彩绘来稿里，文字和剪影可能在同一个色层。按整层缩放，客户想保留的部分也会变。我给这轮开发提了两个要求：<mark>先在原图上核对尺寸，再选内容</mark>，选定后能分别调整文字和剪影。</p>
+<div class="lab">
+<div class="row"><small>REPLAY　/　改稿复验</small><small>本机记录 · 示意重绘</small></div>
+<div class="grid"><div>
+<svg viewBox="0 0 360 224" role="img" aria-label="简化的飞鸟和守字，虚线框代表独立编辑组">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#56594e"/></pattern></defs>
+<rect width="360" height="224" fill="url(#dots)"/>
+<path d="M19 34v-12h322v12M19 16v10m322-10v10" stroke="#babcb3" fill="none"/><rect x="129" y="10" width="102" height="24" fill="#272921"/>
+<g text-anchor="middle" font-family="sans-serif" font-size="13" fill="#eee"><text x="180" y="26">初设总宽 3 m</text>
+<g id="bird"><path d="M43 126Q68 112 85 116Q67 98 54 74Q90 85 101 108Q118 91 149 86Q125 103 115 124L132 132L113 131Q96 152 74 131L49 142L62 130Z" fill="currentColor"/></g>
+<g id="word"><text x="260" y="141" font-size="70" font-weight="bold" fill="currentColor">守</text></g>
+<g fill="none" stroke-dasharray="4 4"><rect id="a" x="24" y="52" width="144" height="118"/><rect id="b" x="196" y="52" width="128" height="118"/></g>
+<text id="left" x="96" y="200">飞鸟 · 初始</text><text id="right" x="260" y="200">守 · 初始</text></g></svg>
+<figcaption>只画出被修改的两组。大小变化为示意，图形与比例不代表客户原稿。</figcaption></div>
+<div><h3>切换步骤，对照修改范围</h3><nav aria-label="复验步骤">
+<button aria-pressed="true">01　设定总宽 3 米</button>
+<button aria-pressed="false">02　只改飞鸟，高 35 厘米</button>
+<button aria-pressed="false">03　只改「守」，高 40 厘米</button></nav>
+<output aria-live="polite">这张测试图拆出了 4 组。验收时要看目标组是否变到指定尺寸，还要核对其余 3 组有没有被一起改动。</output></div></div></div>
+<p>离线复验记录显示，两次修改各自只改变了选中的一组。上面的交互按记录重现步骤，未连接客户系统。</p>
+<section><h2><span>01</span>我怎么把要求交给 AI</h2>
+<article><h3>我确定操作顺序</h3><p>客户可能一句话同时说尺寸和取舍。我的要求是先把尺寸和字高标在原图上，让客户看清楚并确认，然后再问保留哪些内容。已经说过的选择要记住。</p></article>
+<article><h3>我调整协作分工</h3><p>项目初期，我让 Claude 负责页面和制版算法，Codex 负责后端和模型调优。跨端问题由 Claude 排查，我转交任务，写清现象、原因、修改范围和验收条件。这轮来图改动中，由 Codex 一并处理客户页和后端联调。</p></article>
+<article><h3>给本轮划定范围</h3><p>只在本机临时数据库里重放已有识图答复，验证分组和页面行为。制版断筋算法不在本轮改动和测试范围，验收后也没有直接发布到客户环境。</p></article>
+</section>
+<section><h2><span>02</span>从需求到提交，代码改了什么</h2>
+<article><h3>保留完整色层<code>316b632 · 后端</code></h3><p>Codex 给分色结果增加可独立编辑的图文分组，同时保留原始色层。测试把拆开的内容重新合成，逐像素对照原稿，检查有没有丢掉笔画或小色块。</p></article>
+<article><h3>调整客户页顺序<code>ec2a0d6 · 前端联调</code></h3><p>页面先收集尺寸，再在图上标注供客户核对，确认后才进入内容选择。客户可以单独修改一组。尺寸互相矛盾时，页面给出差值，请客户重新核对。</p></article>
+<article><h3>记录复验结果<code>5cd1964 · 开发交接</code></h3><p>用三张压力测试图的历史识图答复重放，分别拆出 13、4、20 组。上面的演示取自第二张图。第三张已达到分组上限，无法继续逐字拆分。</p></article>
+<aside><h3>为什么有些字仍要和底板一起动？</h3><p>套色字的底板上已经留出字形孔位。单独缩放上面的字，下面的孔就会露出来。实现中保留了这类字与底板的相对位置，无法可靠拆开的部分留给人工核对。</p></aside>
+</section>
+<section><h2><span>03</span>怎样判断改动可以交付</h2>
+<p>以下是项目测试用例和本机复验记录的摘要。展开可看输入和预期行为。</p>
+<details open><summary>客户说「只要第一行，字高 20 厘米」</summary><p>先标注 20 厘米并记住「只要第一行」。尺寸确认前不跳到选择步骤。如果只说「字高 30」，先请客户补单位。</p><code>test_page_photo_size.py · test_combined_request_waits_for_measurement</code></details>
+<details><summary>拆成独立分组后，原稿有没有少内容？</summary><p>把拆出的分组合回去，与完整色层逐像素比较。另有用例检查小块残留、反白字以及嵌在底板里的套色字。</p><code>test_photo_parts.py · test_whole_color_sheet_and_optional_parts_are_pixel_identical</code></details>
+<details><summary>如果识图漏掉了底部小字，能直接报价吗？</summary><p>另一轮验收覆盖了漏项。普通改稿不能清掉待核对问题，旧版本的确认也不能用于新版。只有客户明确接受当前稿，系统才允许继续报价。</p><code>3c66a04 · test_photo_review.py · test_missing_survives_edits_and_direct_price_calls</code></details>
+<aside><h3>测试结果能说明什么？</h3><p>这轮本机记录为后端相关测试 256 项、页面测试 261 项通过。它们验证了给定识图结果后系统的处理方式。没有重新调用模型，因此不能据此推断新图片的识别准确率。</p></aside>
+</section>
+<footer><a href="/ai/">← 更多 AI 项目</a><a href="/lab/stcl/">查看三端订单回放 ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id), buttons=document.querySelectorAll('button');
+const notes=[document.querySelector('output').textContent,'飞鸟高度改为 35 厘米。「守」和另外两组保持原样。','「守」字高度改为 40 厘米。飞鸟仍是 35 厘米，另外两组也没有变化。'];
+function show(i){
+buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+for(const [j,id,box] of [[1,'bird','a'],[2,'word','b']]){
+const c=i===j?'#a8e61d':'#eee';
+el(id).style.color=c;el(id).style.transform=i>=j?'scale(1.26)':'scale(1)';
+el(box).setAttribute('stroke',i===j?c:'#777');
+}
+el('left').textContent=i?'飞鸟 · 35 cm':'飞鸟 · 初始';
+el('right').textContent=i===2?'守 · 40 cm':'守 · 初始';
+document.querySelector('output').textContent=notes[i];
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+</script></body></html>

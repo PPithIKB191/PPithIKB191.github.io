@@ -21,7 +21,6 @@ const WORKS = [
   { id: "boxc", kind: "TOOL", cn: "外箱验货", shot: "assets/boxc-screens.png", big: "6 项", small: "拍外箱 · 对订单 · 验数量" },
   { id: "stcl", kind: "TOOL", cn: "尚拙彩绘", shot: "assets/stcl-workflow.png", big: "3 端", small: "客户改稿 · 店员核款 · 制版审核" },
   { id: "mods", kind: "MOD", cn: "圣宣", shot: null, big: "C#", small: "《雨中冒险 2》人物 mod" },
-  { id: "pxsr", kind: "LAB", cn: "像素排序", shot: "assets/pixelsort.png", big: "1 HTML", small: "浏览器里直接用" },
   { id: "game", kind: "GAME", cn: "楔", shot: "assets/wedge-battle.jpg", big: "15 波", small: "一刀切成两半，手机也能玩" },
 ];
 const N = WORKS.length, NN = String(N).padStart(2, "0");

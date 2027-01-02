@@ -37,5 +37,4 @@ git push -u origin main
 
 - `index.html`：整站（样式和脚本都在里面）
 - `assets/`：作品截图
-- `lab/pixelsort.html`：像素排序工具，可以在线直接用
 - `.nojekyll`：告诉 GitHub Pages 原样发布，不做额外处理

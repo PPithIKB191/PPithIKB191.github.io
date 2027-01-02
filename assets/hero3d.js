@@ -22,6 +22,7 @@ const WORKS = [
   { id: "stcl", kind: "TOOL", cn: "尚拙彩绘", shot: "assets/stcl-workflow.png", big: "3 端", small: "客户改稿 · 店员核款 · 制版审核" },
   { id: "mods", kind: "MOD", cn: "圣宣", shot: null, big: "C#", small: "《雨中冒险 2》人物 mod" },
   { id: "pxsr", kind: "LAB", cn: "像素排序", shot: "assets/pixelsort.png", big: "1 HTML", small: "浏览器里直接用" },
+  { id: "game", kind: "GAME", cn: "楔", shot: "assets/wedge-battle.jpg", big: "15 波", small: "一刀切成两半，手机也能玩" },
 ];
 const N = WORKS.length, NN = String(N).padStart(2, "0");
 
@@ -276,7 +277,7 @@ add(plane(1.5, .5), texMat({ rough: .5 }), W / 2 + .122, HY - .02, .25, { decal:
   mark(g, 130, h / 2, 82, INK, PAPER); text(g, SITE.en.toUpperCase(), 268, 150, `700 104px ${DISPLAY}`, INK, 5); text(g, "PERSONAL ARCHIVE OS", 272, 206, `400 34px ${DISPLAY}`, "#6d685e", 7); }) });
 add(plane(.5, .62), texMat({ rough: .5 }), W / 2 + .003, TOP - .62, .72, { decal: true, rot: RY(Math.PI / 2), tex: paint(400, 496, (g, w, h) => {
   g.fillStyle = INK; g.fillRect(0, 0, w, h); g.save(); g.beginPath(); g.rect(0, h - 90, w, 90); g.clip(); g.fillStyle = ORANGE; for (let x = -100; x < w + 100; x += 92) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + 46, h); g.lineTo(x + 136, h - 90); g.lineTo(x + 90, h - 90); g.fill(); } g.restore();
-  text(g, NN, 34, 200, `700 210px ${DISPLAY}`, CREAM); text(g, "WORKS", 40, 278, `700 58px ${DISPLAY}`, CREAM, 8); text(g, "REV. 2026.12", 42, 344, `400 36px ${DISPLAY}`, "#9d978c", 4); }) });
+  text(g, NN, 34, 200, `700 210px ${DISPLAY}`, CREAM); text(g, "WORKS", 40, 278, `700 58px ${DISPLAY}`, CREAM, 8); text(g, "REV. 2027.01", 42, 344, `400 36px ${DISPLAY}`, "#9d978c", 4); }) });
 
 blades.forEach(b => {
   const code = b.id.toUpperCase(), no = String(b.i + 1).padStart(2, "0");

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PPith的个人终端</title>
-<meta name="description" content="个人作品档案：工具、游戏 mod 与小实验">
+<meta name="description" content="个人作品档案：工具、游戏 mod、小实验与小游戏">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ppithikb191.github.io/">
 <meta property="og:site_name" content="PPith的个人终端">
 <meta property="og:title" content="PPith的个人终端">
-<meta property="og:description" content="个人作品档案：工单分诊、制度问答评测、评价归因、外箱验货、尚拙彩绘五个工程工具，一个游戏 mod，一个视觉小实验；工具和实验可在线打开。">
-<meta property="og:image" content="https://ppithikb191.github.io/assets/terminal-07.png">
+<meta property="og:description" content="个人作品档案：工单分诊、制度问答评测、评价归因、外箱验货、尚拙彩绘五个工程工具，一个游戏 mod，一个视觉小实验，一个小游戏；工具、实验和小游戏可在线打开。">
+<meta property="og:image" content="https://ppithikb191.github.io/assets/terminal-08.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PPith TERMINAL：TRGE、EVAL、RVIW、BOXC、STCL、MODS、PXSR 七个档案">
+<meta property="og:image:alt" content="PPith TERMINAL：TRGE、EVAL、RVIW、BOXC、STCL、MODS、PXSR、GAME 八个档案">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23151515'/%3E%3Cpath d='M16 4.5 A11.5 11.5 0 1 1 7.9 7.9' fill='none' stroke='%23EDEAE3' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23EDEAE3'/%3E%3Ccircle cx='11.6' cy='5.4' r='2' fill='%23A8E61D'/%3E%3C/svg%3E">
 <style>
@@ -195,6 +195,8 @@
   .btn:hover { background: #000; box-shadow: inset 0 -3px 0 var(--green); }
   #stcl .shot { height: auto; }
   #stcl figure.wide, #stcl nav.others { margin-bottom: 16px; }
+  #game .shot { height: auto; }
+  #game figure.wide + figure.wide { margin-top: 16px; }
   #stcl nav.others { margin-top: 16px; }
   @media (max-width: 560px) {
     #stcl nav.others { gap: 8px; justify-content: space-between; }
@@ -319,7 +321,7 @@
     .on3d { grid-template-columns: minmax(0, 44%) 1fr; }
     .on3d #stage { position: absolute; top: 0; bottom: 0; left: calc(-1 * clamp(64px, 9vw, 140px)); right: calc(-1 * clamp(64px, 9vw, 140px)); }
     .on3d h1 { font-size: clamp(56px, min(7.4vw, 11.6vh), 124px); }
-    .on3d .slots { margin-top: min(34px, 3vh); }
+    .on3d .slots { margin-top: min(34px, 3vh); display: grid; grid-template-columns: repeat(4, 84px); }
   }
   @media (max-width: 1100px) {
     .on3d { gap: 0; padding-top: 120px; align-content: start; }
@@ -338,8 +340,8 @@
     .os-tl .lock small { letter-spacing: .18em; }
   }
   @media (max-width: 520px) {
-    .on3d .slots { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 3px; }
-    .slot { padding: 12px 0; font-size: clamp(9px, 2.8vw, 13px); letter-spacing: 0; }
+    .on3d .slots { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
+    .slot { padding: 12px 0; font-size: 13px; letter-spacing: .06em; }
   }
 </style>
 </head>
@@ -390,6 +392,11 @@
       <rect class="emb-a" x="25" y="37" width="7" height="3"/><rect class="emb-a" x="25" y="42.5" width="7" height="1.8"/>
       <rect x="5" y="44" width="7" height="1.6" class="emb-f"/>
     </symbol>
+    <symbol id="emb-game" viewBox="0 0 48 48">
+      <path d="M10.6 30.4A14 14 0 0 1 30.4 10.6Z"/>
+      <path class="emb-f" d="M37.4 17.6A14 14 0 0 1 17.6 37.4Z"/>
+      <path class="emb-a" stroke-width="1" d="M41 7L10.2 41.8L6.2 37.8Z"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -399,7 +406,7 @@
 <div class="os os-tl"><svg class="mark" id="mark" viewBox="0 0 32 32" role="img" aria-label="PPith 标志"><rect class="bg" width="32" height="32"/><circle class="arc" cx="16" cy="16" r="11.5" pathLength="360" transform="rotate(-90 16 16)"/><circle class="core" cx="16" cy="16" r="3"/><circle class="end" cx="11.6" cy="5.4" r="2"/></svg><div class="lock"><b><span data-en>PPITH</span> TERMINAL</b><small>PERSONAL INFORMATION / ARCHIVE <i>OS</i></small></div></div>
 <nav class="os os-tr">
   <a href="#file" data-nav="file">FILE</a><a href="#tool" data-nav="tool">TOOL</a><a href="#mods" data-nav="mods">MODS</a>
-  <a href="#pxsr" data-nav="pxsr">PXSR</a>
+  <a href="#pxsr" data-nav="pxsr">PXSR</a><a href="#game" data-nav="game">GAME</a>
 </nav>
 <div class="os os-bl"><b id="sectCode">SECT.00</b><span id="sectName">PERSONNEL FILE</span></div>
 <div class="os os-br">POWERED BY <span data-en>PPITH</span></div>
@@ -413,10 +420,10 @@
       <h1><span data-name>PPith</span><span class="o">TERMINAL</span></h1></div>
       <div id="stage"><canvas id="gl" aria-hidden="true"></canvas></div>
       <div class="meta-row">
-        <div>WORKS<b>07</b></div><div>DEPTS<b>03</b></div><div>STATUS<b style="color:var(--orange)">ACTIVE</b></div>
+        <div>WORKS<b>08</b></div><div>DEPTS<b>04</b></div><div>STATUS<b style="color:var(--orange)">ACTIVE</b></div>
       </div>
       <div class="h3-ui">
-        <div class="slots" role="group" aria-label="打开抽屉"><button type="button" class="slot" aria-pressed="false">TRGE</button><button type="button" class="slot" aria-pressed="false">EVAL</button><button type="button" class="slot" aria-pressed="false">RVIW</button><button type="button" class="slot" aria-pressed="false">BOXC</button><button type="button" class="slot" aria-pressed="false">STCL</button><button type="button" class="slot" aria-pressed="false">MODS</button><button type="button" class="slot" aria-pressed="false">PXSR</button></div>
+        <div class="slots" role="group" aria-label="打开抽屉"><button type="button" class="slot" aria-pressed="false">TRGE</button><button type="button" class="slot" aria-pressed="false">EVAL</button><button type="button" class="slot" aria-pressed="false">RVIW</button><button type="button" class="slot" aria-pressed="false">BOXC</button><button type="button" class="slot" aria-pressed="false">STCL</button><button type="button" class="slot" aria-pressed="false">MODS</button><button type="button" class="slot" aria-pressed="false">PXSR</button><button type="button" class="slot" aria-pressed="false">GAME</button></div>
         <p class="h3-hint">拖动旋转，点抽屉打开</p>
         <div id="h3panel" aria-live="polite"></div>
       </div>
@@ -425,10 +432,10 @@
       <div class="card glass">
         <div class="head">
           <div class="tags"><span class="tag">OPERATOR</span><span class="tag hollow" data-name>PPith</span><span class="tag">INDP · 独立</span></div>
-          <div class="id">FILE-001<br>REV. 2026.12</div>
+          <div class="id">FILE-001<br>REV. 2027.01</div>
         </div>
         <table class="info">
-          <tr><td>FOCUS</td><td>小工具 · 游戏 mod · 视觉实验</td></tr>
+          <tr><td>FOCUS</td><td>小工具 · 游戏 mod · 视觉实验 · 小游戏</td></tr>
           <tr><td>INDEX</td><td>点下面的科室方块，直接跳到对应档案</td></tr>
         </table>
         <div class="depts">
@@ -439,6 +446,7 @@
           <a class="dept" href="#stcl"><svg class="emb" aria-hidden="true"><use href="#emb-stcl"/></svg><small>TOOL</small><b>STCL</b></a>
           <a class="dept" href="#mods"><svg class="emb" aria-hidden="true"><use href="#emb-mods"/></svg><small>MOD</small><b>MODS</b></a>
           <a class="dept" href="#pxsr"><svg class="emb" aria-hidden="true"><use href="#emb-pxsr"/></svg><small>LAB</small><b>PXSR</b></a>
+          <a class="dept" href="#game"><svg class="emb" aria-hidden="true"><use href="#emb-game"/></svg><small>GAME</small><b>GAME</b></a>
         </div>
         <div class="loaded">ARCHIVE OS READY</div>
       </div>
@@ -777,6 +785,46 @@
     <div class="divider"></div>
   </section>
 
+  <!-- ======================= 04 GAME 小游戏 ======================= -->
+  <section id="game" data-code="SECT.04" data-name="GAME / WEDGE">
+    <div class="sect-h"><span class="no">04</span><h2>GAME</h2><span class="cn">小游戏</span><span class="r">FILE-009</span></div>
+    <div class="dossier">
+      <aside class="side reveal">
+        <div class="code-block"><i></i><span>GAME / WEB</span><svg class="emb" aria-hidden="true"><use href="#emb-game"/></svg><b>GAME</b></div>
+        <table class="info">
+          <tr><td>TYPE</td><td>动作肉鸽 · 单人，一局十分钟以内</td></tr>
+          <tr><td>PLAY</td><td>手机、电脑浏览器，不用安装</td></tr>
+          <tr><td>STACK</td><td>Canvas · 原生 JavaScript · 无依赖</td></tr>
+          <tr><td>SIZE</td><td>8 个源文件 · 约 1500 行</td></tr>
+          <tr><td>DATE</td><td>2027.01</td></tr>
+          <tr><td>BUILT</td><td>与 Claude 协作</td></tr>
+        </table>
+      </aside>
+      <div class="body">
+        <h3 class="reveal">楔</h3>
+        <div class="en reveal">WEDGE / ACTION ROGUELIKE</div>
+        <p class="plain reveal">操控一块楔子，瞄准、松手，把黑色的形状沿着刀路切成两半。手机和电脑都能直接玩。</p>
+        <p class="reveal">全程 15 波、3 个首领。每种形状一条规矩，第一次出现时写在它旁边：三角先画线再撞过来，方块正面有挡板，要绕到侧面。每打完一波从三张卡里挑一个道具，卡上写明它和手里哪几张能配。</p>
+        <div class="reveal" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px">
+          <a class="btn" href="https://ppithikb191.github.io/wedge/" target="_blank" rel="noopener">OPEN LAB · 开始玩</a>
+          <a class="btn" href="https://github.com/PPithIKB191/wedge" target="_blank" rel="noopener">SOURCE · 源码</a>
+        </div>
+        <h4 class="reveal">SCREENS</h4>
+        <figure class="wide reveal"><img class="shot" src="assets/wedge-battle.jpg" width="1280" height="800" alt="蓝底战场：几条墨线围成一圈，圈外的圆和三角被切成两半" loading="lazy"><figcaption class="tag">战斗 · 墨线围成圈</figcaption></figure>
+        <figure class="wide reveal"><img class="shot" src="assets/wedge-phone.jpg" width="1470" height="880" alt="手机竖屏的三个画面：战斗、选卡、结尾海报" loading="lazy"><figcaption class="tag">手机竖屏 · 战斗、选卡、海报</figcaption></figure>
+        <h4 class="reveal">HOW IT WORKS</h4>
+        <ul class="points reveal">
+          <li class="glass"><b>按刀路切开</b>形状沿冲刺的那条直线做多边形切割，两半各自飞开。第二个首领是一整块黑方块，要切到每一块都足够小</li>
+          <li class="glass"><b>道具互相搭配</b>33 个道具分冲刺、墨线、碎片、自身四类。例如墨线围成一圈，圈里的敌人就会受伤</li>
+          <li class="glass"><b>两套操作</b>电脑用键盘和鼠标。手机左拇指走、右拇指瞄准，也可以点哪儿刺哪儿；竖屏和横屏各有布局</li>
+          <li class="glass"><b>结尾海报</b>打完一局，这一局的刀路和切开的形状会排成一张海报，可以存成图片</li>
+        </ul>
+        <p class="note reveal">没有声音。最高分只存在自己的浏览器里，不上传任何数据。</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
   <!-- ======================= 页脚：黑色收尾 ======================= -->
   <div class="archive" id="archive" data-code="END" data-name="END OF FILE">
     <div class="hazard"></div>
@@ -791,7 +839,7 @@
 <button class="mnav-btn" id="mnavBtn" aria-label="目录" aria-expanded="false" aria-controls="mnav">MENU</button>
 <nav class="mnav" id="mnav" aria-label="目录">
   <a href="#file">FILE<span>档案</span></a><a href="#trge">TRGE<span>工单分诊</span></a><a href="#eval">EVAL<span>制度问答评测</span></a>
-  <a href="#rviw">RVIW<span>评价归因</span></a><a href="#boxc">BOXC<span>外箱验货</span></a><a href="#stcl">STCL<span>尚拙彩绘</span></a><a href="#mods">MODS<span>游戏 mod</span></a><a href="#pxsr">PXSR<span>像素排序</span></a>
+  <a href="#rviw">RVIW<span>评价归因</span></a><a href="#boxc">BOXC<span>外箱验货</span></a><a href="#stcl">STCL<span>尚拙彩绘</span></a><a href="#mods">MODS<span>游戏 mod</span></a><a href="#pxsr">PXSR<span>像素排序</span></a><a href="#game">GAME<span>小游戏</span></a>
   <a href="#top" class="top" data-top>↑ TOP<span>回到顶部</span></a>
 </nav>
 
@@ -1024,6 +1072,6 @@ addEventListener("scroll", onScroll, { passive: true }); addEventListener("resiz
   play();
 })();
 </script>
-<script src="assets/hero3d.js?v=8"></script>
+<script src="assets/hero3d.js?v=9"></script>
 </body>
 </html>
